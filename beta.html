@@ -1,929 +1,2634 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="manifest" href="/Hoyocodes/manifest.json">
-<meta name="theme-color" content="#0066cc">
-<link rel="apple-touch-icon" href="/Hoyocodes/icons/icon-192x192.png">
-    
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0066cc">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
+    <link rel="shortcut icon" type="image/png" href="./icons/icon.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hoyocodes !</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-primary: #f8faff;
-            --bg-secondary: #e6f0ff;
-            --card-bg: rgba(255, 255, 255, 0.95);
-            --text-primary: #1a2a4a;
-            --text-secondary: #3a4a6a;
-            --accent-color: #0066cc; /* Default Genshin Blue */
+            --bg-primary: #f4f7fc;
+            --bg-secondary: #e5eefc;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --surface-subtle: rgba(232, 240, 254, 0.65);
+            --surface-hover: rgba(220, 233, 252, 0.9);
+            --text-primary: #14213d;
+            --text-secondary: #4a5a78;
+            --accent-color: #0066cc;
+            --accent-soft: rgba(0, 102, 204, 0.12);
             --gold-accent: #d4a017;
-            --error-color: #d73a49;
-            --border-color: rgba(0, 80, 160, 0.15);
-            --shadow-color: rgba(0, 60, 120, 0.1);
-            --header-bg: rgba(230, 240, 255, 0.9);
-            --footer-bg: rgba(210, 225, 245, 0.9);
+            --success-color: #16a34a;
+            --success-soft: rgba(22, 163, 74, 0.14);
+            --error-color: #dc2626;
+            --border-color: rgba(20, 33, 61, 0.1);
+            --shadow-color: rgba(20, 40, 90, 0.08);
+            --header-bg: rgba(255, 255, 255, 0.82);
+            --footer-bg: rgba(255, 255, 255, 0.72);
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
         }
 
         [data-theme="dark"] {
-            --bg-primary: #0a1128;
-            --bg-secondary: #1a2a4a;
-            --card-bg: rgba(20, 40, 70, 0.9);
-            --text-primary: #e6f0ff;
-            --text-secondary: #b8d4ff;
-            --accent-color: #4d9fff; /* Default Dark Blue */
-            --gold-accent: #ffd700;
+            --bg-primary: #0b1224;
+            --bg-secondary: #15213d;
+            --card-bg: rgba(19, 31, 56, 0.88);
+            --surface-subtle: rgba(30, 47, 82, 0.6);
+            --surface-hover: rgba(39, 60, 102, 0.85);
+            --text-primary: #edf2ff;
+            --text-secondary: #9cb3db;
+            --accent-color: #4d9fff;
+            --accent-soft: rgba(77, 159, 255, 0.16);
+            --gold-accent: #ffd43b;
+            --success-color: #4ade80;
+            --success-soft: rgba(74, 222, 128, 0.15);
             --error-color: #ff6b6b;
-            --border-color: rgba(100, 180, 255, 0.2);
-            --shadow-color: rgba(0, 20, 40, 0.5);
-            --header-bg: rgba(10, 30, 60, 0.8);
-            --footer-bg: rgba(40, 80, 120, 0.8);
+            --border-color: rgba(148, 179, 230, 0.16);
+            --shadow-color: rgba(0, 8, 24, 0.45);
+            --header-bg: rgba(13, 22, 43, 0.82);
+            --footer-bg: rgba(15, 25, 48, 0.78);
         }
 
         [data-theme="amoled"] {
             --bg-primary: #000000;
             --bg-secondary: #000000;
-            --card-bg: #0a0a0a;
-            --text-primary: #f0f0f0;
-            --text-secondary: #a0a0a0;
-            --accent-color: #66b3ff; /* Default Amoled Blue */
+            --card-bg: #0b0b0c;
+            --surface-subtle: #141416;
+            --surface-hover: #1d1d21;
+            --text-primary: #f5f5f7;
+            --text-secondary: #98989f;
+            --accent-color: #66b3ff;
+            --accent-soft: rgba(102, 179, 255, 0.16);
             --gold-accent: #ffcc00;
-            --error-color: #ff4d4d;
-            --border-color: #222222;
-            --shadow-color: rgba(255, 255, 255, 0.05);
-            --header-bg: rgba(5, 5, 5, 0.9);
-            --footer-bg: rgba(5, 5, 5, 0.9);
+            --success-color: #34d399;
+            --success-soft: rgba(52, 211, 153, 0.15);
+            --error-color: #ff5c5c;
+            --border-color: #232327;
+            --shadow-color: rgba(0, 0, 0, 0.6);
+            --header-bg: rgba(10, 10, 12, 0.88);
+            --footer-bg: rgba(10, 10, 12, 0.88);
         }
-        
-        [data-theme="amoled"] .code-item { background-color: #111111; }
-        [data-theme="amoled"] .code-item:hover { background-color: #1a1a1a; box-shadow: 0 5px 15px rgba(255, 255, 255, 0.05); }
-        [data-theme="amoled"] .last-updated { background-color: #111111; }
-        [data-theme="amoled"] .modal-content { background-color: #0a0a0a; border: 1px solid #333; }
-        [data-theme="amoled"] .pref-item { background-color: #111; border-color: #333; }
+
+        * {
+            box-sizing: border-box;
+        }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 1200px;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            max-width: 960px;
             margin: 0 auto;
-            padding: 15px;
+            padding: 16px;
             background-color: var(--bg-primary);
             color: var(--text-primary);
-            background-image: linear-gradient(160deg, var(--bg-primary), var(--bg-secondary));
+            background-image:
+                radial-gradient(circle at 12% 0%, var(--accent-soft), transparent 42%),
+                linear-gradient(160deg, var(--bg-primary), var(--bg-secondary));
+            background-attachment: fixed;
             min-height: 100vh;
-            transition: background-color 0.4s ease, color 0.4s ease;
-            position: relative;
+            transition: background-color 0.35s ease, color 0.35s ease;
             display: flex;
             flex-direction: column;
+            gap: 16px;
         }
 
-        /* Hide Redeemed Codes CSS */
         body.hide-redeemed .code-item.is-redeemed {
             display: none !important;
         }
 
-        /* Elements adapting to dynamic accent color */
-        h1 i, h2, .code::before, .tab-btn.active, .toast, .save-btn, .theme-toggle:hover, .menu-toggle:hover, .dropdown-menu a:hover, .footer-link:hover {
-            transition: color 0.4s ease, background-color 0.4s ease, border-color 0.4s ease;
-        }
-
+        /* Header */
         .header-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             background: var(--header-bg);
-            padding: 10px 15px;
-            border-radius: 12px;
+            padding: 10px 14px;
+            border-radius: var(--radius-lg);
             border: 1px solid var(--border-color);
-            backdrop-filter: blur(5px);
-            box-shadow: 0 4px 15px var(--shadow-color);
-            margin-bottom: 20px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 24px var(--shadow-color);
             position: sticky;
-            top: 0;
+            top: 12px;
             z-index: 1000;
         }
 
-        h1 { color: var(--text-primary); margin: 0; font-size: 1.6em; display: flex; align-items: center; gap: 8px; }
-        [data-theme="dark"] h1, [data-theme="amoled"] h1 { text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); }
-        .header-actions { display: flex; align-items: center; gap: 10px; }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
 
-        .theme-toggle, .menu-toggle {
-            background: var(--footer-bg);
+        .brand img {
+            height: 30px;
+            width: 30px;
+            border-radius: 9px;
+            object-fit: cover;
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkin-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 38px;
+            padding: 0 13px;
+            border-radius: 999px;
             border: 1px solid var(--border-color);
+            background: var(--surface-subtle);
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .checkin-pill:hover {
+            border-color: var(--accent-color);
+            background: var(--accent-color);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .checkin-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: 999px;
+            background: var(--accent-color);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .checkin-badge.all-done {
+            background: var(--success-color);
+        }
+
+        .checkin-pill:hover .checkin-badge {
+            background: rgba(255, 255, 255, 0.26);
+            color: #fff;
+        }
+
+        .icon-btn {
+            background: var(--surface-subtle);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
             border-radius: 50%;
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 2px 8px var(--shadow-color);
+            transition: all 0.2s ease;
         }
 
-        .theme-toggle:hover, .menu-toggle:hover {
-            transform: scale(1.1);
+        .icon-btn:hover {
+            transform: translateY(-1px);
             background: var(--accent-color);
-            color: white;
+            border-color: var(--accent-color);
+            color: #fff;
         }
 
+        /* Dropdown menu */
         .dropdown-menu {
             position: fixed;
-            top: 55px;
-            right: 15px;
+            top: 68px;
+            right: max(16px, calc((100vw - 960px) / 2 + 16px));
             background: var(--card-bg);
-            border-radius: 8px;
-            box-shadow: 0 4px 20px var(--shadow-color);
+            border-radius: var(--radius-md);
+            box-shadow: 0 14px 36px var(--shadow-color);
             border: 1px solid var(--border-color);
-            padding: 8px 0;
-            min-width: 180px;
+            backdrop-filter: blur(16px);
+            padding: 6px;
+            min-width: 210px;
             z-index: 2000;
             display: none;
         }
 
-        .dropdown-menu.show { display: block; }
-        .dropdown-menu a {
+        .dropdown-menu.show {
             display: block;
-            padding: 8px 16px;
+            animation: popIn 0.16s ease;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
             color: var(--text-primary);
             text-decoration: none;
-            font-size: 0.9em;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
             cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
         }
-        .dropdown-menu a:hover { background-color: var(--accent-color); color: white; }
-        .dropdown-menu i { width: 18px; text-align: center; margin-right: 8px; }
 
-        .top-section {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 10px var(--shadow-color);
+        .dropdown-menu a:hover {
+            background-color: var(--accent-color);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .dropdown-menu i {
+            width: 16px;
+            text-align: center;
+        }
+
+        .menu-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 5px 8px;
+        }
+
+        /* Hero / Summary Banner */
+        .hero-card {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 16px;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
             border: 1px solid var(--border-color);
-            backdrop-filter: blur(3px);
-            font-size: 0.9em;
+            box-shadow: 0 8px 24px var(--shadow-color);
+            backdrop-filter: blur(8px);
             position: relative;
             overflow: hidden;
         }
 
-        /* HTML Emoji Background Styles */
-        .bg-emoji {
-            position: absolute;
-            opacity: 0.15; /* Translucent effect */
-            pointer-events: none;
-            z-index: 0;
-            line-height: 1;
-        }
-
-        .emoji-large {
-            right: -20px;
-            top: -20px;
-            font-size: 8em;
-        }
-
-        .emoji-small {
-            right: 60px;
-            top: 30px;
-            font-size: 4em;
-        }
-
-        .top-section h2 { color: var(--accent-color); font-size: 1.2em; margin-bottom: 8px; position: relative; z-index: 1; }
-        .top-section p { color: var(--text-primary); line-height: 1.4; margin-bottom: 5px; position: relative; z-index: 1; }
-        .top-section a { color: var(--accent-color); text-decoration: none; font-weight: bold; position: relative; z-index: 1; }
-        .top-section a:hover { color: var(--gold-accent); text-decoration: underline; }
-
-        /* TABS UI STYLES */
-        .tabs-container {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 15px;
-            overflow-x: auto;
-            padding-bottom: 5px;
-            scrollbar-width: none; 
-            -ms-overflow-style: none;
-        }
-        .tabs-container::-webkit-scrollbar { display: none; }
-
-        .tab-btn {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
+        .hero-info h2 {
+            margin: 0 0 6px 0;
+            font-size: 1.15rem;
             color: var(--text-primary);
-            padding: 8px 18px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: bold;
             display: flex;
             align-items: center;
             gap: 8px;
-            white-space: nowrap;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 5px var(--shadow-color);
         }
 
-        .tab-btn:hover { background-color: var(--bg-secondary); transform: translateY(-1px); }
-        .tab-btn.active { background-color: var(--accent-color); color: white; border-color: var(--accent-color); }
+        .hero-info h2 i {
+            color: var(--accent-color);
+        }
 
-        .game-section { display: none; }
+        .hero-info p {
+            margin: 0 0 12px 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.45;
+        }
+
+        .hero-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            background: var(--surface-subtle);
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .chip-link:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+        .checkin-summary {
+            background: var(--surface-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 13px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .checkin-summary-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .checkin-summary-title {
+            font-weight: 700;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--text-primary);
+        }
+
+        .checkin-summary-title i {
+            color: var(--accent-color);
+        }
+
+        .checkin-summary-sub {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(120, 140, 180, 0.22);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--accent-color);
+            border-radius: 999px;
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
+
+        .progress-fill.all-done {
+            background: var(--success-color);
+        }
+
+        .checkin-summary-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .btn-mini {
+            border: none;
+            background: var(--accent-color);
+            color: #fff;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: filter 0.2s ease, transform 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-mini:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        /* Tabs */
+        .tabs-container {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 2px 2px 6px 2px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .tabs-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 9px 15px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.88rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        .tab-btn:hover {
+            background: var(--surface-hover);
+            transform: translateY(-1px);
+        }
+
+        .tab-btn.active {
+            background: var(--accent-color);
+            color: #fff;
+            border-color: var(--accent-color);
+            box-shadow: 0 6px 18px var(--shadow-color);
+        }
+
+        .tab-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            background: var(--accent-soft);
+            color: var(--accent-color);
+        }
+
+        .tab-btn.active .tab-count {
+            background: rgba(255, 255, 255, 0.25);
+            color: #fff;
+        }
+
+        /* Game Section */
+        .game-section {
+            display: none;
+        }
+
         .game-section.active {
             display: block;
-            background-color: var(--card-bg);
-            border-radius: 12px;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
             padding: 20px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 20px var(--shadow-color);
+            box-shadow: 0 10px 28px var(--shadow-color);
             border: 1px solid var(--border-color);
-            backdrop-filter: blur(3px);
-            animation: fadeIn 0.4s ease;
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.28s ease;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
+            from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .game-header { padding-bottom: 15px; border-bottom: 2px solid var(--border-color); margin-bottom: 15px; }
-        h2 { color: var(--accent-color); margin: 0; font-size: 1.6em; display: flex; align-items: center; gap: 10px; }
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
 
+        .game-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .game-header h2 {
+            color: var(--text-primary);
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.015em;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .game-header h2 i {
+            color: var(--accent-color);
+        }
+
+        .game-checkin-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: var(--accent-soft);
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .game-checkin-link:hover {
+            background: var(--accent-color);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .game-checkin-link.is-checked {
+            background: var(--success-soft);
+            color: var(--success-color);
+        }
+
+        .game-checkin-link.is-checked:hover {
+            background: var(--success-color);
+            color: #fff;
+        }
+
+        .codes-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        /* Code Cards */
         .code-item {
-            margin-bottom: 15px;
-            padding: 15px;
-            background-color: rgba(230, 240, 255, 0.7);
-            border-radius: 8px;
+            padding: 14px 16px;
+            background: var(--surface-subtle);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
             border-left: 4px solid var(--accent-color);
-            position: relative;
-            backdrop-filter: blur(2px);
-            transition: all 0.3s ease;
-        }
-        [data-theme="dark"] .code-item { background-color: rgba(30, 60, 100, 0.5); }
-        .code-item:hover { transform: translateY(-3px); box-shadow: 0 5px 15px var(--shadow-color); }
-
-        .code-header-container { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-        
-        .code { 
-            font-weight: bold; color: var(--accent-color); font-size: 1.1em; 
-            display: flex; align-items: center; gap: 8px; letter-spacing: 0.5px;
-            padding: 4px 8px; border-radius: 6px; transition: background 0.2s;
-        }
-        .code:hover { background: rgba(0, 0, 0, 0.05); text-decoration: none; }
-        [data-theme="dark"] .code:hover, [data-theme="amoled"] .code:hover { background: rgba(255, 255, 255, 0.1); }
-        
-        .code::before { content: "✦"; color: var(--gold-accent); font-size: 0.9em; }
-        .code.clicked { color: var(--text-secondary); text-decoration: line-through; opacity: 0.7; }
-        
-        .copy-btn {
-            background: none; border: none; color: var(--text-secondary);
-            cursor: pointer; font-size: 1.1em; transition: all 0.2s ease;
-            padding: 5px; display: flex; align-items: center; justify-content: center;
-        }
-        .copy-btn:hover { color: var(--accent-color); transform: scale(1.1); }
-
-        .description { margin: 8px 0 8px 20px; color: var(--text-primary); line-height: 1.5; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-        
-        .code-separator {
-            border: none;
-            border-top: 1px solid var(--border-color);
-            margin: 12px 0 8px 0;
-            opacity: 0.6;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
         }
 
-        .status-indicator {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            background-color: #28a745;
+        .code-item:hover {
+            transform: translateY(-2px);
+            background: var(--surface-hover);
+            box-shadow: 0 8px 18px var(--shadow-color);
+        }
+
+        .code-item.is-redeemed {
+            opacity: 0.62;
+            border-left-color: var(--text-secondary);
+        }
+
+        .code-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .code-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            min-width: 0;
+        }
+
+        .code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-weight: 800;
+            color: var(--accent-color);
+            font-size: 1.05rem;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 3px 6px;
+            border-radius: 6px;
+            transition: background-color 0.15s ease;
+        }
+
+        .code:hover {
+            background: var(--accent-soft);
+            text-decoration: none;
+        }
+
+        .code.clicked {
+            color: var(--text-secondary);
+            text-decoration: line-through;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: var(--success-soft);
+            color: var(--success-color);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
-            margin-right: 6px;
-            box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
+            background: currentColor;
         }
 
-        .added-at { font-size: 0.85em; color: var(--text-secondary); font-style: italic; margin-left: 20px; display: flex; align-items: center; gap: 5px; }
-        
-        a { color: var(--accent-color); text-decoration: none; transition: all 0.2s; }
-        a:hover { color: var(--gold-accent); text-decoration: underline; }
+        .status-pill.redeemed {
+            background: rgba(120, 130, 150, 0.18);
+            color: var(--text-secondary);
+        }
 
-        .loading { text-align: center; padding: 30px; color: var(--text-primary); font-size: 1.2em; }
-        .error { color: var(--error-color); background-color: rgba(255, 235, 235, 0.9); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid rgba(255, 100, 100, 0.3); }
-        [data-theme="dark"] .error, [data-theme="amoled"] .error { background-color: rgba(70, 20, 30, 0.8); color: #ff6b6b; }
-        
-        .last-updated { text-align: center; font-size: 0.9em; color: var(--text-secondary); margin-bottom: 20px; background-color: rgba(230, 240, 255, 0.7); padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); }
-        [data-theme="dark"] .last-updated { background-color: rgba(30, 60, 100, 0.5); }
+        .code-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
 
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+
+        .action-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .action-btn.primary {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .action-btn.primary:hover {
+            filter: brightness(1.08);
+            color: #fff;
+        }
+
+        .description {
+            margin: 10px 0 0 6px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            line-height: 1.45;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .currency-icon {
+            width: 22px;
+            height: 22px;
+            vertical-align: middle;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+        }
+
+        /* Status / Loading / Error */
+        .loading {
+            text-align: center;
+            padding: 36px 20px;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 600;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+        }
+
+        .error {
+            color: var(--error-color);
+            background: rgba(220, 38, 38, 0.08);
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(220, 38, 38, 0.25);
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .last-updated {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            padding: 6px 12px;
+        }
+
+        .last-updated:empty {
+            display: none;
+        }
+
+        /* Footer */
         footer {
-            background-color: var(--footer-bg);
-            border-top: 1px solid var(--border-color);
-            padding: 20px; margin-top: 30px; border-radius: 12px;
-            box-shadow: 0 -2px 10px var(--shadow-color);
-            text-align: center; color: var(--text-secondary); font-size: 0.9em; flex-shrink: 0;
+            margin-top: auto;
+            background: var(--footer-bg);
+            border: 1px solid var(--border-color);
+            padding: 18px 20px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 4px 18px var(--shadow-color);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
         }
 
-        .footer-links { display: flex; justify-content: center; gap: 20px; margin-top: 15px; flex-wrap: wrap; }
+        footer p {
+            margin: 0 0 12px 0;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
         .footer-link {
-            display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
-            background-color: var(--footer-bg); color: var(--text-primary); border-radius: 25px;
-            border: 1px solid var(--border-color); box-shadow: 0 2px 8px var(--shadow-color);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 16px;
+            background: var(--surface-subtle);
+            color: var(--text-primary);
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
         }
-        .footer-link:hover { background-color: var(--accent-color); transform: scale(1.05); color: white; box-shadow: 0 4px 15px var(--shadow-color); }
-        .currency-icon { width: 20px; height: 20px; margin-right: 8px; vertical-align: middle; border-radius: 50%; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2); }
 
+        .footer-link:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fff;
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+        /* Toast */
         .toast {
-            visibility: hidden; min-width: 250px; background-color: var(--accent-color);
-            color: #fff; text-align: center; border-radius: 8px; padding: 12px 20px;
-            position: fixed; z-index: 3000; left: 50%; bottom: 30px;
-            transform: translateX(-50%); box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            opacity: 0; transition: opacity 0.3s, bottom 0.3s, visibility 0.3s; font-weight: bold;
+            visibility: hidden;
+            min-width: 240px;
+            max-width: calc(100vw - 32px);
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            text-align: center;
+            border-radius: 999px;
+            padding: 11px 18px;
+            position: fixed;
+            z-index: 10001;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%) translateY(8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+            opacity: 0;
+            transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+            font-weight: 700;
+            font-size: 0.86rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
-        .toast.show { visibility: visible; opacity: 1; bottom: 50px; }
 
-        /* Modal Settings Styles */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6); z-index: 9999; display: none;
-            justify-content: center; align-items: center; backdrop-filter: blur(4px);
+        .toast.show {
+            visibility: visible;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
-        .modal-overlay.active { display: flex; }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 14, 28, 0.62);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            backdrop-filter: blur(6px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.18s ease;
+        }
+
         .modal-content {
-            background: var(--card-bg); width: 90%; max-width: 400px;
-            border-radius: 12px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 460px;
+            max-height: 88vh;
+            overflow-y: auto;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
             border: 1px solid var(--border-color);
         }
-        .modal-content h3 { margin-top: 0; color: var(--accent-color); margin-bottom: 15px; }
-        .pref-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
-        .pref-item {
-            display: flex; justify-content: space-between; align-items: center;
-            background: var(--bg-secondary); padding: 10px 15px;
-            border-radius: 8px; border: 1px solid var(--border-color);
-        }
-        .pref-item-left { display: flex; align-items: center; gap: 10px; }
-        .pref-item-actions { display: flex; gap: 5px; }
-        .pref-btn {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            color: var(--text-primary); border-radius: 4px; padding: 4px 8px;
-            cursor: pointer; transition: background 0.2s;
-        }
-        .pref-btn:hover { background: var(--accent-color); color: white; }
-        .modal-buttons { display: flex; justify-content: flex-end; gap: 10px; }
-        .btn-cancel { padding: 8px 15px; background: transparent; border: 1px solid var(--text-secondary); color: var(--text-primary); border-radius: 6px; cursor: pointer; }
-        .btn-save { padding: 8px 15px; background: var(--accent-color); border: none; color: white; border-radius: 6px; cursor: pointer; font-weight: bold; }
-        .btn-save:hover { filter: brightness(1.1); }
 
-        @media (max-width: 768px) {
-            body { padding: 10px; }
-            .header-container { padding: 8px 12px; }
-            h1 { font-size: 1.4em; }
-            .game-section { padding: 15px; }
-            h2 { font-size: 1.4em; }
-            .code-item { padding: 12px; }
-            .footer-links { flex-direction: column; align-items: center; gap: 10px; }
-            .theme-toggle, .menu-toggle { width: 32px; height: 32px; font-size: 0.9em; }
-            .tab-btn { font-size: 0.9em; padding: 8px 12px; }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .modal-content h3 {
+            margin: 0;
+            color: var(--text-primary);
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-content h3 i {
+            color: var(--accent-color);
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--surface-subtle);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .modal-sub {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin: 0 0 14px 0;
+            line-height: 1.4;
+        }
+
+        .checkin-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .checkin-list,
+        .pref-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 14px 0 18px 0;
+        }
+
+        .checkin-item,
+        .pref-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface-subtle);
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .checkin-item.is-checked {
+            border-color: rgba(22, 163, 74, 0.35);
+            background: var(--success-soft);
+        }
+
+        .checkin-item-left,
+        .pref-item-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .checkin-item-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .checkin-item-note {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .checkin-item.is-checked .checkin-item-name {
+            color: var(--success-color);
+        }
+
+        .checkin-toggle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            background: var(--card-bg);
+            color: transparent;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            font-size: 0.72rem;
+            transition: all 0.18s ease;
+        }
+
+        .checkin-item.is-checked .checkin-toggle {
+            background: var(--success-color);
+            border-color: var(--success-color);
+            color: #fff;
+        }
+
+        .checkin-open-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.18s ease;
+        }
+
+        .checkin-open-btn:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .checkin-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .checkin-hide-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            transition: all 0.16s ease;
+        }
+
+        .checkin-hide-btn:hover {
+            color: var(--error-color);
+            border-color: var(--error-color);
+        }
+
+        .checkin-hidden-box {
+            margin: -6px 0 14px 0;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 1px dashed var(--border-color);
+            background: transparent;
+        }
+
+        .checkin-hidden-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .checkin-hidden-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .hidden-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-subtle);
+            color: var(--text-primary);
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .hidden-chip:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* Non-intrusive Support Banner */
+        .support-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 14px 18px;
+            box-shadow: 0 6px 20px var(--shadow-color);
+            position: relative;
+        }
+
+        .support-card.hidden {
+            display: none;
+        }
+
+        .support-text {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .support-text i {
+            color: var(--gold-accent);
+        }
+
+        .support-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-right: 26px;
+        }
+
+        .support-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-subtle);
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+
+        .support-btn:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fff;
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+        .support-dismiss {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .support-dismiss:hover {
+            background: var(--surface-subtle);
+            color: var(--text-primary);
+        }
+
+        .pref-item-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .pref-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 6px;
+            padding: 5px 9px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .pref-btn:hover:not(:disabled) {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .pref-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .pref-divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 14px 0;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cancel {
+            padding: 8px 14px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.15s ease;
+        }
+
+        .btn-cancel:hover {
+            background: var(--surface-subtle);
+        }
+
+        .btn-save {
+            padding: 8px 16px;
+            background: var(--accent-color);
+            border: none;
+            color: #fff;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: filter 0.15s ease;
+        }
+
+        .btn-save:hover {
+            filter: brightness(1.08);
+        }
+
+        .sync-textarea {
+            width: 100%;
+            background: var(--surface-subtle);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82rem;
+            resize: vertical;
+            margin-bottom: 14px;
+            outline: none;
+        }
+
+        .sync-textarea:focus {
+            border-color: var(--accent-color);
+        }
+
+        @media (max-width: 720px) {
+            body {
+                padding: 12px;
+                gap: 12px;
+            }
+
+            .hero-card {
+                grid-template-columns: 1fr;
+                padding: 15px;
+            }
+
+            .brand {
+                font-size: 1.15rem;
+            }
+
+            .checkin-pill-label {
+                display: none;
+            }
+
+            .checkin-pill {
+                padding: 0 10px;
+                height: 36px;
+            }
+
+            .icon-btn {
+                width: 36px;
+                height: 36px;
+            }
+
+            .game-section.active {
+                padding: 15px;
+            }
+
+            .code-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+        /* Home screen Daily Check-In Box toggle */
+        body.hide-checkin-box .checkin-summary {
+            display: none !important;
+        }
+        body.hide-checkin-box .hero-card {
+            grid-template-columns: 1fr;
+        }
+
+        /* ===== Liquid Glass UI Layer ===== */
+        :root {
+            --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.28));
+            --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.48));
+            --glass-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.22));
+            --glass-border: rgba(255, 255, 255, 0.82);
+            --glass-highlight: rgba(255, 255, 255, 0.96);
+            --glass-edge: rgba(20, 40, 80, 0.08);
+            --glass-shadow: 0 14px 36px rgba(18, 42, 92, 0.13), 0 2px 10px rgba(18, 42, 92, 0.06);
+            --glass-orb-1: rgba(56, 189, 248, 0.38);
+            --glass-orb-2: rgba(167, 139, 250, 0.32);
+            --glass-orb-3: rgba(244, 114, 182, 0.18);
+            --glass-sheen: linear-gradient(120deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 38%, transparent 60%);
+        }
+
+        [data-theme="dark"] {
+            --glass-bg: linear-gradient(135deg, rgba(36, 58, 102, 0.46), rgba(14, 24, 52, 0.3));
+            --glass-bg-strong: linear-gradient(135deg, rgba(36, 58, 102, 0.66), rgba(14, 24, 52, 0.52));
+            --glass-surface: linear-gradient(145deg, rgba(52, 80, 136, 0.38), rgba(18, 30, 62, 0.2));
+            --glass-border: rgba(255, 255, 255, 0.24);
+            --glass-highlight: rgba(255, 255, 255, 0.34);
+            --glass-edge: rgba(0, 0, 0, 0.32);
+            --glass-shadow: 0 16px 40px rgba(0, 8, 28, 0.52), 0 2px 10px rgba(0, 0, 0, 0.28);
+            --glass-orb-1: rgba(77, 159, 255, 0.3);
+            --glass-orb-2: rgba(139, 92, 246, 0.25);
+            --glass-orb-3: rgba(236, 72, 153, 0.16);
+            --glass-sheen: linear-gradient(120deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 40%, transparent 62%);
+        }
+
+        [data-theme="amoled"] {
+            --glass-bg: linear-gradient(135deg, rgba(32, 32, 40, 0.66), rgba(12, 12, 16, 0.5));
+            --glass-bg-strong: linear-gradient(135deg, rgba(38, 38, 46, 0.8), rgba(14, 14, 18, 0.68));
+            --glass-surface: linear-gradient(145deg, rgba(44, 44, 54, 0.52), rgba(16, 16, 22, 0.34));
+            --glass-border: rgba(255, 255, 255, 0.16);
+            --glass-highlight: rgba(255, 255, 255, 0.24);
+            --glass-edge: rgba(0, 0, 0, 0.65);
+            --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.76);
+            --glass-orb-1: rgba(102, 179, 255, 0.18);
+            --glass-orb-2: rgba(168, 85, 247, 0.14);
+            --glass-orb-3: rgba(236, 72, 153, 0.08);
+            --glass-sheen: linear-gradient(120deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 60%);
+        }
+
+        body {
+            position: relative;
+            z-index: 0;
+            overflow-x: hidden;
+        }
+
+        @keyframes glassDriftA {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(36px, 24px) scale(1.06); }
+        }
+
+        @keyframes glassDriftB {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, -22px) scale(1.08); }
+        }
+
+        body:not(.no-glass)::before,
+        body:not(.no-glass)::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(88px);
+            pointer-events: none;
+            z-index: -1;
+            transition: background 0.5s ease;
+            will-change: transform;
+        }
+
+        body:not(.no-glass)::before {
+            width: 520px;
+            height: 520px;
+            top: -150px;
+            left: -120px;
+            background: radial-gradient(circle, var(--accent-soft), var(--glass-orb-1) 42%, transparent 72%);
+            animation: glassDriftA 18s ease-in-out infinite;
+        }
+
+        body:not(.no-glass)::after {
+            width: 480px;
+            height: 480px;
+            bottom: -140px;
+            right: -110px;
+            background:
+                radial-gradient(circle at 30% 30%, var(--glass-orb-3), transparent 55%),
+                radial-gradient(circle at 70% 70%, var(--glass-orb-2), transparent 68%);
+            animation: glassDriftB 22s ease-in-out infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body:not(.no-glass)::before,
+            body:not(.no-glass)::after {
+                animation: none;
+            }
+        }
+
+        body:not(.no-glass) .header-container,
+        body:not(.no-glass) .hero-card,
+        body:not(.no-glass) .game-section.active,
+        body:not(.no-glass) .support-card,
+        body:not(.no-glass) footer,
+        body:not(.no-glass) .loading {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(26px) saturate(200%);
+            -webkit-backdrop-filter: blur(26px) saturate(200%);
+            box-shadow:
+                var(--glass-shadow),
+                inset 0 1.5px 0 var(--glass-highlight),
+                inset 0 -1px 0 var(--glass-edge);
+            position: relative;
+        }
+
+        body:not(.no-glass) .hero-card,
+        body:not(.no-glass) .game-section.active {
+            overflow: hidden;
+        }
+
+        body:not(.no-glass) .hero-card::before,
+        body:not(.no-glass) .game-section.active::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--glass-sheen);
+            pointer-events: none;
+            border-radius: inherit;
+        }
+
+        body:not(.no-glass) .hero-card > *,
+        body:not(.no-glass) .game-section.active > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        body:not(.no-glass) .header-container {
+            background: var(--glass-bg-strong);
+            border-radius: 999px;
+            padding: 8px 12px 8px 16px;
+            position: sticky;
+            top: 12px;
+        }
+
+        body:not(.no-glass) .checkin-summary,
+        body:not(.no-glass) .code-item,
+        body:not(.no-glass) .checkin-item,
+        body:not(.no-glass) .pref-item,
+        body:not(.no-glass) .sync-textarea {
+            background: var(--glass-surface);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            box-shadow:
+                inset 0 1px 0 var(--glass-highlight),
+                0 6px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        body:not(.no-glass) .code-item {
+            border-left: 4px solid var(--accent-color);
+        }
+
+        body:not(.no-glass) .code-item:hover {
+            background: var(--glass-bg-strong);
+            box-shadow:
+                var(--glass-shadow),
+                inset 0 1.5px 0 var(--glass-highlight);
+        }
+
+        body:not(.no-glass) .tab-btn,
+        body:not(.no-glass) .icon-btn,
+        body:not(.no-glass) .checkin-pill,
+        body:not(.no-glass) .chip-link,
+        body:not(.no-glass) .action-btn,
+        body:not(.no-glass) .footer-link,
+        body:not(.no-glass) .support-btn,
+        body:not(.no-glass) .checkin-open-btn,
+        body:not(.no-glass) .checkin-hide-btn,
+        body:not(.no-glass) .hidden-chip,
+        body:not(.no-glass) .modal-close {
+            background: var(--glass-surface);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            box-shadow:
+                inset 0 1px 0 var(--glass-highlight),
+                0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        body:not(.no-glass) .tab-btn:hover,
+        body:not(.no-glass) .chip-link:hover,
+        body:not(.no-glass) .action-btn:hover,
+        body:not(.no-glass) .support-btn:hover,
+        body:not(.no-glass) .footer-link:hover {
+            background: var(--glass-bg-strong);
+        }
+
+        body:not(.no-glass) .tab-btn.active,
+        body:not(.no-glass) .action-btn.primary,
+        body:not(.no-glass) .btn-mini,
+        body:not(.no-glass) .btn-save {
+            background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color) 74%, #ffffff 26%));
+            border-color: rgba(255, 255, 255, 0.42);
+            box-shadow:
+                0 8px 22px var(--accent-soft),
+                inset 0 1.5px 0 rgba(255, 255, 255, 0.52);
+        }
+
+        body:not(.no-glass) .dropdown-menu,
+        body:not(.no-glass) .modal-content {
+            background: var(--glass-bg-strong);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(32px) saturate(200%);
+            -webkit-backdrop-filter: blur(32px) saturate(200%);
+            box-shadow:
+                0 26px 64px rgba(0, 0, 0, 0.3),
+                inset 0 1.5px 0 var(--glass-highlight);
+        }
+
+        body:not(.no-glass) .checkin-item.is-checked {
+            background: linear-gradient(135deg, var(--success-soft), rgba(22, 163, 74, 0.08));
+            border-color: rgba(22, 163, 74, 0.38);
+        }
+
+        body:not(.no-glass) .toast {
+            backdrop-filter: blur(22px) saturate(190%);
+            -webkit-backdrop-filter: blur(22px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        body.no-glass .header-container,
+        body.no-glass .hero-card,
+        body.no-glass .game-section.active,
+        body.no-glass .support-card,
+        body.no-glass footer,
+        body.no-glass .loading,
+        body.no-glass .modal-content,
+        body.no-glass .dropdown-menu {
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        @media (max-width: 720px) {
+            body:not(.no-glass) .header-container {
+                border-radius: 22px;
+                padding: 8px 12px;
+            }
         }
     </style>
 </head>
 <body data-theme="light">
-    <div class="header-container">
-        <h1><i class="fas fa-gem" style="color: var(--accent-color);"></i> Hoyocodes !</h1>
+    <header class="header-container">
+        <h1 class="brand"><i class="fas fa-gem" style="color: var(--accent-color);"></i> Hoyocodes !</h1>
         <div class="header-actions">
-            <div class="theme-toggle" id="themeToggle"><i class="fas fa-sun"></i></div>
-            <div class="menu-toggle" id="menuToggle"><i class="fas fa-ellipsis-v"></i></div>
+            <button class="checkin-pill" id="openCheckInBtn" type="button" title="Daily Check-In Tracker">
+                <i class="fas fa-calendar-check"></i>
+                <span class="checkin-pill-label">Check-In</span>
+                <span class="checkin-badge" id="checkInBadge">0/0</span>
+            </button>
+            <button class="icon-btn" id="themeToggle" type="button" title="Switch Theme" aria-label="Switch Theme"><i class="fas fa-sun"></i></button>
+            <button class="icon-btn" id="menuToggle" type="button" title="Menu" aria-label="Open Menu"><i class="fas fa-ellipsis-v"></i></button>
         </div>
-    </div>
+    </header>
 
     <div class="dropdown-menu" id="dropdownMenu">
-        <a href="https://github.com/heartlog" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://heartlog.github.io/Hoyocodes/beta" target="_blank"><i class="fas fa-flask"></i> Beta Page</a>
-        <a href="https://heartlog.github.io/Hoyocodes/legacy" target="_blank"><i class="fas fa-history"></i> Legacy Page</a>
-        <a href="https://m.hoyolab.com/#/accountCenter/postList?id=449295506" target="_blank"><i class="fas fa-plus"></i> Hoyolab</a>
+        <a id="menuCheckInBtn"><i class="fas fa-calendar-check"></i> Daily Check-In</a>
         <a id="openPrefsBtn"><i class="fas fa-sliders-h"></i> Game Preferences</a>
-        <a id="openSyncBtn"><i class="fas fa-sync-alt"></i> Export/Import Data</a>
+        <a id="openSyncBtn"><i class="fas fa-sync-alt"></i> Export / Import Data</a>
         <a id="copyUrlBtn"><i class="fas fa-link"></i> Copy Website Link</a>
+        <div class="menu-divider"></div>
+        <a href="https://github.com/heartlog" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+        <a href="https://heartlog.github.io/Hoyocodes/beta" target="_blank" rel="noopener noreferrer"><i class="fas fa-flask"></i> Beta Page</a>
+        <a href="https://heartlog.github.io/Hoyocodes/legacy" target="_blank" rel="noopener noreferrer"><i class="fas fa-history"></i> Legacy Page</a>
+        <a href="https://m.hoyolab.com/#/accountCenter/postList?id=449295506" target="_blank" rel="noopener noreferrer"><i class="fas fa-plus"></i> HoYoLAB</a>
+        <div class="menu-divider"></div>
         <a id="resetSettings"><i class="fas fa-undo"></i> Reset Settings</a>
     </div>
 
-    <section class="top-section">
-        <span class="bg-emoji emoji-large">✨</span>
-        <h2>About Hoyocodes</h2>
-        <p>Hoyocodes provides the latest redemption codes for Hoyoverse games.</p>
-        <p>Follow me on <a href="https://github.com/heartlog" target="_blank">GitHub</a> for updates and new features.</p>
-        <p>Follow me on <a href="https://m.hoyolab.com/#/accountCenter/postList?id=449295506" target="_blank">HoYoLAB</a> for the latest code announcements and project news.</p>
+    <section class="hero-card">
+        <div class="hero-info">
+            <h2><i class="fas fa-star"></i> Latest HoYoverse Codes</h2>
+            <p>Active redemption codes across all major HoYoverse titles, updated directly from the Ennead API with local redemption tracking.</p>
+            <div class="hero-links">
+                <a class="chip-link" href="https://github.com/heartlog" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                <a class="chip-link" href="https://m.hoyolab.com/#/accountCenter/postList?id=449295506" target="_blank" rel="noopener noreferrer"><i class="fas fa-bullhorn"></i> HoYoLAB</a>
+            </div>
+        </div>
+        <div class="checkin-summary">
+            <div class="checkin-summary-top">
+                <div>
+                    <div class="checkin-summary-title"><i class="fas fa-calendar-check"></i> Daily Check-In</div>
+                    <div class="checkin-summary-sub" id="heroCheckInText">0 of 0 games checked in today</div>
+                </div>
+                <button class="btn-mini" id="heroCheckInBtn" type="button">Open <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="heroProgressFill"></div>
+            </div>
+            <div class="checkin-summary-bottom">
+                <span><i class="far fa-clock"></i> Resets in <strong id="heroResetCountdown">--:--:--</strong></span>
+                <span>00:00 UTC+8</span>
+            </div>
+        </div>
     </section>
 
-    <div id="loading" class="loading"><i class="fas fa-spinner fa-spin"></i> Loading codes...</div>
+    <div id="loading" class="loading"><i class="fas fa-spinner fa-spin"></i> Loading active codes...</div>
     <div id="error" class="error" style="display: none;"></div>
-    <div id="last-updated" class="last-updated"></div>
-    
     <div id="tabsContainer" class="tabs-container" style="display: none;"></div>
     <div id="content"></div>
+    <div id="last-updated" class="last-updated"></div>
+
+    <aside class="support-card" id="supportCard" aria-label="Support Hoyocodes">
+        <div class="support-text">
+            <i class="fas fa-heart"></i>
+            <span>Enjoying Hoyocodes? Support the project with a star or follow.</span>
+        </div>
+        <div class="support-actions">
+            <a class="support-btn" href="https://github.com/heartlog/Hoyocodes" target="_blank" rel="noopener noreferrer"><i class="far fa-star"></i> Star Repo</a>
+            <a class="support-btn" href="https://github.com/heartlog" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> Follow GitHub</a>
+            <a class="support-btn" href="https://m.hoyolab.com/#/accountCenter/postList?id=449295506" target="_blank" rel="noopener noreferrer"><i class="far fa-thumbs-up"></i> Like &amp; Follow HoYoLAB</a>
+        </div>
+        <button class="support-dismiss" id="dismissSupportBtn" type="button" title="Dismiss" aria-label="Dismiss support banner"><i class="fas fa-times"></i></button>
+    </aside>
 
     <footer>
         <p>© 2026 heartlog. All rights reserved.</p>
         <div class="footer-links">
-            <a href="https://github.com/heartlog" target="_blank" class="footer-link"><i class="fab fa-github"></i> My GitHub Profile</a>
-            <a href="https://github.com/heartlog/Hoyocodes" target="_blank" class="footer-link"><i class="fas fa-code-branch"></i> Hoyocodes Repo</a>
+            <a href="https://github.com/heartlog" target="_blank" rel="noopener noreferrer" class="footer-link"><i class="fab fa-github"></i> My GitHub Profile</a>
+            <a href="https://github.com/heartlog/Hoyocodes" target="_blank" rel="noopener noreferrer" class="footer-link"><i class="fas fa-code-branch"></i> Hoyocodes Repo</a>
         </div>
     </footer>
 
-    <div id="toast" class="toast"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Daily Check-In Modal -->
+    <div class="modal-overlay" id="checkInModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-check"></i> Daily Check-In</h3>
+                <button class="modal-close" id="closeCheckInBtn" type="button" aria-label="Close"><i class="fas fa-times"></i></button>
+            </div>
+            <p class="modal-sub">Open each game's official HoYoLAB check-in page to claim rewards. Clicking <strong>Open</strong> marks it checked locally for today.</p>
+            <div class="checkin-meta">
+                <span id="modalCheckInCount">0 / 0 completed</span>
+                <span><i class="far fa-clock"></i> Resets in <strong id="modalResetCountdown">--:--:--</strong></span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="modalProgressFill"></div>
+            </div>
+            <div class="checkin-list" id="checkInList"></div>
+            <div class="checkin-hidden-box" id="checkInHiddenBox" style="display: none;">
+                <div class="checkin-hidden-header">
+                    <span id="checkInHiddenLabel">Hidden entries</span>
+                    <button type="button" class="btn-cancel" id="restoreCheckInsBtn" style="padding: 3px 9px; font-size: 0.72rem;">Show all</button>
+                </div>
+                <div class="checkin-hidden-chips" id="checkInHiddenChips"></div>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" id="resetCheckInTodayBtn" type="button" style="margin-right: auto;">Reset Today</button>
+                <button class="btn-save" id="doneCheckInBtn" type="button">Done</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Preferences Modal -->
     <div class="modal-overlay" id="prefsModal">
         <div class="modal-content">
-            <h3><i class="fas fa-sliders-h"></i> Game Preferences</h3>
-            <p style="font-size: 0.85em; color: var(--text-secondary); margin-top:-5px; margin-bottom: 15px;">Hide or rearrange your game tabs.</p>
-            
+            <div class="modal-header">
+                <h3><i class="fas fa-sliders-h"></i> Game Preferences</h3>
+                <button class="modal-close" id="cancelPrefsXBtn" type="button" aria-label="Close"><i class="fas fa-times"></i></button>
+            </div>
+            <p class="modal-sub">Hide or rearrange your game tabs and check-in list.</p>
             <div class="pref-list" id="prefsList"></div>
-            
-            <div class="pref-divider" style="height: 1px; background: var(--border-color); margin: 15px 0;"></div>
-            
-            <!-- Hide Redeemed Toggle -->
-            <div class="pref-item" style="border: none; background: transparent; padding: 0; margin-bottom: 20px;">
+            <div class="pref-divider"></div>
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px;">
                 <div class="pref-item-left">
-                    <input type="checkbox" id="hideRedeemedToggle" style="transform: scale(1.2); margin-right: 10px; accent-color: var(--accent-color); cursor: pointer;">
-                    <label for="hideRedeemedToggle" style="color: var(--text-primary); font-weight: bold; cursor: pointer;">Hide Redeemed Codes</label>
+                    <input type="checkbox" id="hideRedeemedToggle" style="transform: scale(1.2); accent-color: var(--accent-color); cursor: pointer;">
+                    <label for="hideRedeemedToggle" style="color: var(--text-primary); font-weight: 700; cursor: pointer;">Hide Redeemed Codes</label>
+                </div>
+                <div class="pref-item-left">
+                    <input type="checkbox" id="hideCheckInBoxToggle" style="transform: scale(1.2); accent-color: var(--accent-color); cursor: pointer;">
+                    <label for="hideCheckInBoxToggle" style="color: var(--text-primary); font-weight: 700; cursor: pointer;">Hide Daily Check-In Box on Home Screen</label>
+                </div>
+                <div class="pref-item-left">
+                    <input type="checkbox" id="liquidGlassToggle" style="transform: scale(1.2); accent-color: var(--accent-color); cursor: pointer;">
+                    <label for="liquidGlassToggle" style="color: var(--text-primary); font-weight: 700; cursor: pointer;">Enable Liquid Glass UI</label>
                 </div>
             </div>
-
             <div class="modal-buttons">
-                <button class="btn-cancel" id="cancelPrefsBtn">Cancel</button>
-                <button class="btn-save" id="savePrefsBtn">Save & Reload</button>
+                <button class="btn-cancel" id="cancelPrefsBtn" type="button">Cancel</button>
+                <button class="btn-save" id="savePrefsBtn" type="button">Save &amp; Reload</button>
             </div>
         </div>
     </div>
-    
+
     <!-- Export/Import Sync Modal -->
     <div class="modal-overlay" id="syncModal">
         <div class="modal-content">
-            <h3><i class="fas fa-sync-alt"></i> Export / Import Data</h3>
-            <p style="font-size: 0.85em; color: var(--text-secondary); margin-top:-5px; margin-bottom: 15px;">Copy the code below to save your settings, or paste a previously saved code to import it.</p>
-            
-            <textarea id="syncDataInput" rows="10" style="width: 100%; box-sizing: border-box; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; font-family: monospace; font-size: 0.9em; resize: vertical; margin-bottom: 15px; outline: none;"></textarea>
-            
+            <div class="modal-header">
+                <h3><i class="fas fa-sync-alt"></i> Export / Import Data</h3>
+                <button class="modal-close" id="cancelSyncXBtn" type="button" aria-label="Close"><i class="fas fa-times"></i></button>
+            </div>
+            <p class="modal-sub">Copy the JSON below to back up your settings, redeemed codes, and daily check-in status, or paste saved data to import it.</p>
+            <textarea id="syncDataInput" class="sync-textarea" rows="10"></textarea>
             <div class="modal-buttons">
-                <button class="btn-cancel" id="copySyncBtn" style="margin-right: auto;"><i class="fas fa-copy"></i> Copy</button>
-                <button class="btn-cancel" id="cancelSyncBtn">Cancel</button>
-                <button class="btn-save" id="saveSyncBtn">Save Data</button>
+                <button class="btn-cancel" id="copySyncBtn" type="button" style="margin-right: auto;"><i class="fas fa-copy"></i> Copy</button>
+                <button class="btn-cancel" id="cancelSyncBtn" type="button">Cancel</button>
+                <button class="btn-save" id="saveSyncBtn" type="button">Save Data</button>
             </div>
         </div>
     </div>
 
     <script>
-        // Default Game Configuration & Palette Data
-        const DEFAULT_GAMES = [
-            { id: 'genshin', slug: 'genshin', name: 'Genshin Impact', icon: '<i class="fas fa-wind"></i>', url: 'https://genshin.hoyoverse.com/en/gift?code=' },
-            { id: 'hsr', slug: 'starrail', name: 'Honkai: Star Rail', icon: '<i class="fas fa-train"></i>', url: 'https://hsr.hoyoverse.com/gift?code=' },
-            { id: 'zzz', slug: 'zenless', name: 'Zenless Zone Zero', icon: '<i class="fas fa-gamepad"></i>', url: 'https://zenless.hoyoverse.com/redemption?code=' },
-            { id: 'hi3', slug: 'honkai', name: 'Honkai Impact 3rd', icon: '<i class="fas fa-meteor"></i>', url: '' },
-            { id: 'tot', slug: 'themis', name: 'Tears of Themis', icon: '<i class="fas fa-balance-scale"></i>', url: 'https://tot.hoyoverse.com/gift/?code=' }
-        ];
+    const DEFAULT_GAMES = [
+        {
+            id: 'genshin',
+            slug: 'genshin',
+            name: 'Genshin Impact',
+            icon: '<i class="fas fa-wind"></i>',
+            url: 'https://genshin.hoyoverse.com/en/gift?code=',
+            checkInUrl: 'https://act.hoyolab.com/ys/event/signin-sea-v3/index.html?act_id=e20210225193148'
+        },
+        {
+            id: 'hsr',
+            slug: 'starrail',
+            name: 'Honkai: Star Rail',
+            icon: '<i class="fas fa-train"></i>',
+            url: 'https://hsr.hoyoverse.com/gift?code=',
+            checkInUrl: 'https://act.hoyolab.com/bbs/event/signin/hkrpg/index.html?act_id=e202303301540311'
+        },
+        {
+            id: 'zzz',
+            slug: 'zenless',
+            name: 'Zenless Zone Zero',
+            icon: '<i class="fas fa-gamepad"></i>',
+            url: 'https://zenless.hoyoverse.com/redemption?code=',
+            checkInUrl: 'https://act.hoyolab.com/bbs/event/signin/zzz/index.html?act_id=e202406011749171'
+        },
+        {
+            id: 'hi3',
+            slug: 'honkai',
+            name: 'Honkai Impact 3rd',
+            icon: '<i class="fas fa-meteor"></i>',
+            url: '',
+            checkInUrl: 'https://act.hoyolab.com/bbs/event/signin-bh3/index.html?act_id=e202110291205111'
+        },
+        {
+            id: 'tot',
+            slug: 'themis',
+            name: 'Tears of Themis',
+            icon: '<i class="fas fa-balance-scale"></i>',
+            url: 'https://tot.hoyoverse.com/gift/?code=',
+            checkInUrl: 'https://act.hoyolab.com/bbs/event/signin/nxx/index.html?act_id=e202202281857121'
+        },
+        {
+            id: 'petitplanet',
+            slug: 'petitplanet',
+            name: 'Petit Planet',
+            icon: '<i class="fas fa-seedling"></i>',
+            url: 'https://planet.hoyoverse.com/en-us/redeem?code=',
+            checkInUrl: 'https://act.hoyolab.com/planet/mx-community/signin/index.html#/pages/index?act_id=e202611201450041&biz=planet'
+        }
+    ];
 
-        const PALETTE = {
-            'genshin': { light: '#0066cc', dark: '#4d9fff', amoled: '#66b3ff' },
-            'hsr': { light: '#d81b60', dark: '#ff7eb9', amoled: '#ff4da6' },
-            'zzz': { light: '#6d28d9', dark: '#a78bfa', amoled: '#c4b5fd' },
-            'hi3': { light: '#e65100', dark: '#ff8c00', amoled: '#ffa733' },
-            'tot': { light: '#b8860b', dark: '#d4af37', amoled: '#ffd700' }
+    const PALETTE = {
+        'genshin': { light: '#0066cc', dark: '#4d9fff', amoled: '#66b3ff' },
+        'hsr': { light: '#d81b60', dark: '#ff7eb9', amoled: '#ff4da6' },
+        'zzz': { light: '#6d28d9', dark: '#a78bfa', amoled: '#c4b5fd' },
+        'hi3': { light: '#e65100', dark: '#ff8c00', amoled: '#ffa733' },
+        'tot': { light: '#b8860b', dark: '#d4af37', amoled: '#ffd700' },
+        'petitplanet': { light: '#3d8b1a', dark: '#8ce043', amoled: '#a3f05c' }
+    };
+
+    const CHECKIN_STORAGE_KEY = 'dailyCheckIn';
+    const HIDDEN_CHECKIN_KEY = 'hiddenCheckIns';
+    const SUPPORT_DISMISSED_KEY = 'supportBannerDismissed';
+    let userGamePrefs = [];
+    let toastTimeout = null;
+    let lastKnownUtc8Date = null;
+
+    function safeParseJSON(value, fallback) {
+        try {
+            const parsed = JSON.parse(value);
+            return parsed !== null && parsed !== undefined ? parsed : fallback;
+        } catch (e) {
+            return fallback;
+        }
+    }
+
+    function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = String(str);
+        return div.innerHTML;
+    }
+
+    // HoYoLAB daily reset is 00:00 UTC+8
+    function getUtc8DateKey(now = Date.now()) {
+        const utc8 = new Date(now + 8 * 60 * 60 * 1000);
+        const y = utc8.getUTCFullYear();
+        const m = String(utc8.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(utc8.getUTCDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    }
+
+    function getTimeUntilUtc8Reset(now = Date.now()) {
+        const dayMs = 24 * 60 * 60 * 1000;
+        const offsetMs = 8 * 60 * 60 * 1000;
+        const utc8Now = now + offsetMs;
+        const nextMidnightUtc8 = Math.floor(utc8Now / dayMs + 1) * dayMs;
+        const diff = Math.max(0, nextMidnightUtc8 - utc8Now);
+        const hours = Math.floor(diff / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function getDailyCheckInState() {
+        const today = getUtc8DateKey();
+        const raw = safeParseJSON(localStorage.getItem(CHECKIN_STORAGE_KEY), null);
+        if (raw && raw.date === today && raw.checked && typeof raw.checked === 'object') {
+            return raw;
+        }
+        const fresh = { date: today, checked: {} };
+        localStorage.setItem(CHECKIN_STORAGE_KEY, JSON.stringify(fresh));
+        return fresh;
+    }
+
+    function saveDailyCheckInState(state) {
+        localStorage.setItem(CHECKIN_STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getVisibleGames() {
+        return userGamePrefs
+            .filter(p => p.visible)
+            .map(p => DEFAULT_GAMES.find(g => g.id === p.id))
+            .filter(Boolean);
+    }
+
+    function getHiddenCheckIns() {
+        const raw = safeParseJSON(localStorage.getItem(HIDDEN_CHECKIN_KEY), []);
+        return Array.isArray(raw) ? raw : [];
+    }
+
+    function saveHiddenCheckIns(ids) {
+        localStorage.setItem(HIDDEN_CHECKIN_KEY, JSON.stringify(ids));
+    }
+
+    function getVisibleCheckInGames() {
+        const hidden = new Set(getHiddenCheckIns());
+        return getVisibleGames().filter(g => !hidden.has(g.id));
+    }
+
+    function setCheckInHidden(gameId, hide) {
+        const hidden = new Set(getHiddenCheckIns());
+        if (hide) {
+            hidden.add(gameId);
+        } else {
+            hidden.delete(gameId);
+        }
+        saveHiddenCheckIns(Array.from(hidden));
+        updateCheckInUI();
+        renderCheckInList();
+    }
+
+    function setGameCheckedIn(gameId, checked) {
+        const state = getDailyCheckInState();
+        if (checked) {
+            state.checked[gameId] = true;
+        } else {
+            delete state.checked[gameId];
+        }
+        saveDailyCheckInState(state);
+        updateCheckInUI();
+        renderCheckInList();
+    }
+
+    function hexToSoftRgba(hex, alpha) {
+        const clean = hex.replace('#', '');
+        if (clean.length !== 6) return `rgba(0, 102, 204, ${alpha})`;
+        const r = parseInt(clean.slice(0, 2), 16);
+        const g = parseInt(clean.slice(2, 4), 16);
+        const b = parseInt(clean.slice(4, 6), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (localStorage.getItem('hideRedeemed') === 'true') {
+            document.body.classList.add('hide-redeemed');
+        }
+        if (localStorage.getItem('hideCheckInBox') === 'true') {
+            document.body.classList.add('hide-checkin-box');
+        }
+        if (localStorage.getItem('liquidGlassEnabled') === 'false') {
+            document.body.classList.add('no-glass');
+        }
+
+        lastKnownUtc8Date = getUtc8DateKey();
+        loadGamePrefs();
+        setupThemeToggle();
+        setupMenuToggle();
+        setupResetSettings();
+        setupCopyUrl();
+        setupCheckInModal();
+        setupPrefsModal();
+        setupSyncModal();
+        setupSupportBanner();
+        setupModalDismiss();
+        updateCheckInUI();
+        startResetCountdown();
+
+        const savedTab = localStorage.getItem('activeTab') || 'genshin';
+        updatePalette(savedTab);
+        fetchGameCodes();
+    });
+
+    function loadGamePrefs() {
+        const saved = safeParseJSON(localStorage.getItem('userGamePrefs'), null);
+        if (Array.isArray(saved) && saved.length > 0) {
+            const validIds = new Set(DEFAULT_GAMES.map(g => g.id));
+            const seen = new Set();
+            userGamePrefs = saved.filter(p => {
+                if (!p || !validIds.has(p.id) || seen.has(p.id)) return false;
+                seen.add(p.id);
+                return true;
+            }).map(p => ({ id: p.id, visible: p.visible !== false }));
+            DEFAULT_GAMES.forEach(g => {
+                if (!seen.has(g.id)) {
+                    userGamePrefs.push({ id: g.id, visible: true });
+                }
+            });
+        } else {
+            userGamePrefs = DEFAULT_GAMES.map(g => ({ id: g.id, visible: true }));
+        }
+    }
+
+    function updatePalette(gameId) {
+        const theme = document.body.getAttribute('data-theme') || 'light';
+        const colorData = PALETTE[gameId];
+        if (colorData && colorData[theme]) {
+            document.body.style.setProperty('--accent-color', colorData[theme]);
+            document.body.style.setProperty('--accent-soft', hexToSoftRgba(colorData[theme], theme === 'light' ? 0.12 : 0.18));
+        }
+    }
+
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.innerHTML = `<i class="fas fa-check-circle"></i> ${escapeHtml(message)}`;
+        toast.className = 'toast show';
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toast.className = 'toast';
+        }, 2800);
+    }
+
+    function setupCopyUrl() {
+        document.getElementById('copyUrlBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast('Website link copied!');
+                document.getElementById('dropdownMenu').classList.remove('show');
+            }).catch(err => console.error('Failed to copy text: ', err));
+        });
+    }
+
+    function setupThemeToggle() {
+        const themeToggle = document.getElementById('themeToggle');
+        const icon = themeToggle.querySelector('i');
+        const themes = ['light', 'dark', 'amoled'];
+        const icons = ['fas fa-sun', 'fas fa-moon', 'fas fa-circle-half-stroke'];
+
+        let currentThemeIndex = themes.indexOf(localStorage.getItem('themePreference') || 'light');
+        if (currentThemeIndex === -1) currentThemeIndex = 0;
+
+        const applyTheme = (index) => {
+            document.body.setAttribute('data-theme', themes[index]);
+            icon.className = icons[index];
+            const activeTabBtn = document.querySelector('.tab-btn.active');
+            const targetId = activeTabBtn ? activeTabBtn.getAttribute('data-target') : (localStorage.getItem('activeTab') || 'genshin');
+            updatePalette(targetId);
         };
 
-        let userGamePrefs = [];
+        applyTheme(currentThemeIndex);
 
-        document.addEventListener('DOMContentLoaded', function() {
-            // Apply Hide Redeemed preference on initial load
-            if (localStorage.getItem('hideRedeemed') === 'true') {
-                document.body.classList.add('hide-redeemed');
-            }
+        themeToggle.addEventListener('click', function() {
+            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+            localStorage.setItem('themePreference', themes[currentThemeIndex]);
+            applyTheme(currentThemeIndex);
+        });
+    }
 
-            loadGamePrefs();
-            fetchGameCodes();
-            setupThemeToggle();
-            setupMenuToggle();
-            setupResetSettings();
-            setupCopyUrl();
-            setupPrefsModal();
-            setupSyncModal();
-            
-            // Set initial palette based on saved tab
-            const savedTab = localStorage.getItem('activeTab') || 'genshin';
-            updatePalette(savedTab);
+    function setupMenuToggle() {
+        const menuToggle = document.getElementById('menuToggle');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+
+        menuToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownMenu.classList.toggle('show');
         });
 
-        function loadGamePrefs() {
-            const saved = JSON.parse(localStorage.getItem('userGamePrefs'));
-            if (saved && saved.length === DEFAULT_GAMES.length) {
-                userGamePrefs = saved;
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('#dropdownMenu')) dropdownMenu.classList.remove('show');
+        });
+    }
+
+    function setupModalDismiss() {
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === overlay) overlay.classList.remove('active');
+            });
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+                document.getElementById('dropdownMenu').classList.remove('show');
+            }
+        });
+    }
+
+    function setupSupportBanner() {
+        const card = document.getElementById('supportCard');
+        const dismissBtn = document.getElementById('dismissSupportBtn');
+        if (!card || !dismissBtn) return;
+        if (localStorage.getItem(SUPPORT_DISMISSED_KEY) === 'true') {
+            card.classList.add('hidden');
+        }
+        dismissBtn.addEventListener('click', () => {
+            localStorage.setItem(SUPPORT_DISMISSED_KEY, 'true');
+            card.classList.add('hidden');
+        });
+    }
+
+    function setupResetSettings() {
+        document.getElementById('resetSettings').addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.clear();
+            location.reload();
+        });
+    }
+
+    function startResetCountdown() {
+        const tick = () => {
+            const currentDate = getUtc8DateKey();
+            if (lastKnownUtc8Date && currentDate !== lastKnownUtc8Date) {
+                lastKnownUtc8Date = currentDate;
+                updateCheckInUI();
+                renderCheckInList();
+            }
+            const formatted = getTimeUntilUtc8Reset();
+            const heroCd = document.getElementById('heroResetCountdown');
+            const modalCd = document.getElementById('modalResetCountdown');
+            if (heroCd) heroCd.textContent = formatted;
+            if (modalCd) modalCd.textContent = formatted;
+        };
+        tick();
+        setInterval(tick, 1000);
+    }
+
+    function updateCheckInUI() {
+        const visibleGames = getVisibleCheckInGames();
+        const hiddenSet = new Set(getHiddenCheckIns());
+        const state = getDailyCheckInState();
+        const total = visibleGames.length;
+        const done = visibleGames.filter(g => state.checked[g.id]).length;
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const allDone = total > 0 && done === total;
+
+        const badge = document.getElementById('checkInBadge');
+        if (badge) {
+            badge.textContent = allDone ? '✓' : `${done}/${total}`;
+            badge.classList.toggle('all-done', allDone);
+        }
+
+        const heroText = document.getElementById('heroCheckInText');
+        if (heroText) {
+            if (total === 0) {
+                heroText.textContent = 'All check-in entries hidden';
             } else {
-                userGamePrefs = DEFAULT_GAMES.map(g => ({ id: g.id, visible: true }));
+                heroText.textContent = allDone
+                    ? `All ${total} games checked in today!`
+                    : `${done} of ${total} games checked in today`;
             }
         }
 
-        function updatePalette(gameId) {
-            const theme = document.body.getAttribute('data-theme') || 'light';
-            const colorData = PALETTE[gameId];
-            if (colorData) {
-                document.body.style.setProperty('--accent-color', colorData[theme]);
+        const modalCount = document.getElementById('modalCheckInCount');
+        if (modalCount) {
+            modalCount.textContent = `${done} / ${total} completed`;
+        }
+
+        ['heroProgressFill', 'modalProgressFill'].forEach(id => {
+            const bar = document.getElementById(id);
+            if (bar) {
+                bar.style.width = `${pct}%`;
+                bar.classList.toggle('all-done', allDone);
             }
-        }
+        });
 
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
-            toast.className = 'toast show';
-            setTimeout(() => { toast.className = toast.className.replace('show', ''); }, 3000);
-        }
+        // Update quick check-in pills inside game section headers
+        document.querySelectorAll('.game-checkin-link').forEach(link => {
+            const gid = link.getAttribute('data-game-id');
+            if (hiddenSet.has(gid)) {
+                link.style.display = 'none';
+                return;
+            }
+            link.style.display = '';
+            const checked = Boolean(state.checked[gid]);
+            link.classList.toggle('is-checked', checked);
+            link.innerHTML = checked
+                ? '<i class="fas fa-check-circle"></i> Checked In'
+                : '<i class="fas fa-calendar-check"></i> Daily Check-In';
+        });
+    }
 
-        function setupCopyUrl() {
-            document.getElementById('copyUrlBtn').addEventListener('click', function(e) {
-                e.preventDefault();
-                navigator.clipboard.writeText(window.location.href).then(() => {
-                    showToast('Website link copied!');
-                    document.getElementById('dropdownMenu').classList.remove('show');
-                }).catch(err => console.error('Failed to copy text: ', err));
-            });
-        }
+    function renderCheckInList() {
+        const list = document.getElementById('checkInList');
+        const hiddenBox = document.getElementById('checkInHiddenBox');
+        const hiddenLabel = document.getElementById('checkInHiddenLabel');
+        const hiddenChips = document.getElementById('checkInHiddenChips');
+        if (!list) return;
+        list.innerHTML = '';
 
-        function setupThemeToggle() {
-            const themeToggle = document.getElementById('themeToggle');
-            const icon = themeToggle.querySelector('i');
-            const themes = ['light', 'dark', 'amoled'];
-            const icons = ['fas fa-sun', 'fas fa-moon', 'fas fa-circle-half-stroke'];
+        const allVisibleGames = getVisibleGames();
+        const hiddenSet = new Set(getHiddenCheckIns());
+        const activeCheckIns = allVisibleGames.filter(g => !hiddenSet.has(g.id));
+        const hiddenCheckIns = allVisibleGames.filter(g => hiddenSet.has(g.id));
+        const state = getDailyCheckInState();
 
-            let currentThemeIndex = themes.indexOf(localStorage.getItem('themePreference') || 'light');
-            if (currentThemeIndex === -1) currentThemeIndex = 0;
+        if (allVisibleGames.length === 0) {
+            list.innerHTML = '<p class="modal-sub" style="text-align:center; margin:12px 0;">All games are hidden. Enable games in Game Preferences.</p>';
+        } else if (activeCheckIns.length === 0) {
+            list.innerHTML = '<p class="modal-sub" style="text-align:center; margin:12px 0;">All check-in entries are hidden. Restore one below to track it.</p>';
+        } else {
+            activeCheckIns.forEach(game => {
+                const isChecked = Boolean(state.checked[game.id]);
+                const item = document.createElement('div');
+                item.className = `checkin-item ${isChecked ? 'is-checked' : ''}`;
 
-            const applyTheme = (index) => {
-                document.body.setAttribute('data-theme', themes[index]);
-                icon.className = icons[index];
-                
-                const activeTabBtn = document.querySelector('.tab-btn.active');
-                if(activeTabBtn) updatePalette(activeTabBtn.getAttribute('data-target'));
-            };
-
-            applyTheme(currentThemeIndex);
-
-            themeToggle.addEventListener('click', function() {
-                currentThemeIndex = (currentThemeIndex + 1) % themes.length;
-                localStorage.setItem('themePreference', themes[currentThemeIndex]);
-                applyTheme(currentThemeIndex);
-            });
-        }
-
-        function setupMenuToggle() {
-            const menuToggle = document.getElementById('menuToggle');
-            const dropdownMenu = document.getElementById('dropdownMenu');
-            menuToggle.addEventListener('click', function(e) {
-                e.stopPropagation();
-                dropdownMenu.classList.toggle('show');
-            });
-            document.addEventListener('click', function(e) { 
-                if(!e.target.closest('#dropdownMenu')) dropdownMenu.classList.remove('show'); 
-            });
-        }
-
-        function setupResetSettings() {
-            document.getElementById('resetSettings').addEventListener('click', function(e) {
-                e.preventDefault();
-                localStorage.clear();
-                location.reload();
-            });
-        }
-
-        function setupSyncModal() {
-            const openBtn = document.getElementById('openSyncBtn');
-            const cancelBtn = document.getElementById('cancelSyncBtn');
-            const saveBtn = document.getElementById('saveSyncBtn');
-            const copyBtn = document.getElementById('copySyncBtn');
-            const modal = document.getElementById('syncModal');
-            const textArea = document.getElementById('syncDataInput');
-
-            // Open Modal and package current settings into JSON
-            openBtn.addEventListener('click', () => {
-                document.getElementById('dropdownMenu').classList.remove('show');
-                
-                const currentData = {
-                    userGamePrefs: JSON.parse(localStorage.getItem('userGamePrefs') || '[]'),
-                    clickedCodes: JSON.parse(localStorage.getItem('clickedCodes') || '[]'),
-                    hideRedeemed: localStorage.getItem('hideRedeemed'),
-                    themePreference: localStorage.getItem('themePreference')
-                };
-                
-                textArea.value = JSON.stringify(currentData, null, 2);
-                modal.classList.add('active');
-            });
-
-            // Close Modal
-            cancelBtn.addEventListener('click', () => modal.classList.remove('active'));
-
-            // Copy to Clipboard
-            copyBtn.addEventListener('click', () => {
-                textArea.select();
-                navigator.clipboard.writeText(textArea.value).then(() => {
-                    showToast('JSON data copied to clipboard!');
-                    const originalHtml = copyBtn.innerHTML;
-                    copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
-                    setTimeout(() => copyBtn.innerHTML = originalHtml, 2000);
-                }).catch(err => console.error('Failed to copy: ', err));
-            });
-
-            // Save and Import New Data
-            saveBtn.addEventListener('click', () => {
-                try {
-                    const importedData = JSON.parse(textArea.value);
-                    
-                    if (importedData.userGamePrefs) localStorage.setItem('userGamePrefs', JSON.stringify(importedData.userGamePrefs));
-                    if (importedData.clickedCodes) localStorage.setItem('clickedCodes', JSON.stringify(importedData.clickedCodes));
-                    if (importedData.hideRedeemed !== undefined) localStorage.setItem('hideRedeemed', importedData.hideRedeemed);
-                    if (importedData.themePreference) localStorage.setItem('themePreference', importedData.themePreference);
-                    
-                    showToast('Data imported successfully! Reloading...');
-                    modal.classList.remove('active');
-                    
-                    setTimeout(() => location.reload(), 1200);
-                    
-                } catch (e) {
-                    showToast('Invalid JSON format! Please check your input.');
-                    textArea.style.borderColor = 'var(--error-color)';
-                    setTimeout(() => textArea.style.borderColor = 'var(--border-color)', 2000);
-                }
-            });
-        }
-
-        function setupPrefsModal() {
-            const openBtn = document.getElementById('openPrefsBtn');
-            const cancelBtn = document.getElementById('cancelPrefsBtn');
-            const saveBtn = document.getElementById('savePrefsBtn');
-            const modal = document.getElementById('prefsModal');
-            const hideRedeemedToggle = document.getElementById('hideRedeemedToggle');
-            let tempPrefs = [...userGamePrefs];
-
-            openBtn.addEventListener('click', () => {
-                document.getElementById('dropdownMenu').classList.remove('show');
-                tempPrefs = JSON.parse(JSON.stringify(userGamePrefs));
-                renderPrefsList(tempPrefs);
-                hideRedeemedToggle.checked = localStorage.getItem('hideRedeemed') === 'true';
-                modal.classList.add('active');
-            });
-
-            cancelBtn.addEventListener('click', () => modal.classList.remove('active'));
-
-            saveBtn.addEventListener('click', () => {
-                const hasVisible = tempPrefs.some(p => p.visible);
-                if(!hasVisible) {
-                    showToast('At least one game must be visible!');
-                    return;
-                }
-                
-                localStorage.setItem('userGamePrefs', JSON.stringify(tempPrefs));
-                
-                const isHidden = hideRedeemedToggle.checked;
-                localStorage.setItem('hideRedeemed', isHidden);
-                if (isHidden) {
-                    document.body.classList.add('hide-redeemed');
-                } else {
-                    document.body.classList.remove('hide-redeemed');
-                }
-                
-                const currentTab = localStorage.getItem('activeTab');
-                const isCurrentVisible = tempPrefs.find(p => p.id === currentTab)?.visible;
-                if(!isCurrentVisible) localStorage.removeItem('activeTab');
-                
-                location.reload();
-            });
-
-            function renderPrefsList(prefs) {
-                const list = document.getElementById('prefsList');
-                list.innerHTML = '';
-                prefs.forEach((pref, index) => {
-                    const gameInfo = DEFAULT_GAMES.find(g => g.id === pref.id);
-                    const item = document.createElement('div');
-                    item.className = 'pref-item';
-                    
-                    item.innerHTML = `
-                        <div class="pref-item-left">
-                            <input type="checkbox" id="chk_${pref.id}" ${pref.visible ? 'checked' : ''} style="cursor: pointer; accent-color: var(--accent-color);">
-                            <label for="chk_${pref.id}" style="cursor: pointer;">${gameInfo.icon} ${gameInfo.name}</label>
+                const noteHtml = game.checkInNote ? `<span class="checkin-item-note">${escapeHtml(game.checkInNote)}</span>` : '';
+                item.innerHTML = `
+                    <div class="checkin-item-left">
+                        <button type="button" class="checkin-toggle" aria-label="Mark ${escapeHtml(game.name)} checked in">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <div>
+                            <span class="checkin-item-name">${game.icon} ${escapeHtml(game.name)}</span>
+                            ${noteHtml}
                         </div>
-                        <div class="pref-item-actions">
-                            <button class="pref-btn" data-action="up" data-idx="${index}" ${index === 0 ? 'disabled' : ''}><i class="fas fa-chevron-up"></i></button>
-                            <button class="pref-btn" data-action="down" data-idx="${index}" ${index === prefs.length - 1 ? 'disabled' : ''}><i class="fas fa-chevron-down"></i></button>
-                        </div>
-                    `;
-                    
-                    item.querySelector('input').addEventListener('change', (e) => {
-                        prefs[index].visible = e.target.checked;
-                    });
-                    
-                    item.querySelectorAll('.pref-btn').forEach(btn => {
-                        btn.addEventListener('click', (e) => {
-                            const action = e.currentTarget.getAttribute('data-action');
-                            const idx = parseInt(e.currentTarget.getAttribute('data-idx'));
-                            if (action === 'up' && idx > 0) {
-                                [prefs[idx - 1], prefs[idx]] = [prefs[idx], prefs[idx - 1]];
-                            } else if (action === 'down' && idx < prefs.length - 1) {
-                                [prefs[idx], prefs[idx + 1]] = [prefs[idx + 1], prefs[idx]];
-                            }
-                            renderPrefsList(prefs);
-                        });
-                    });
-                    list.appendChild(item);
+                    </div>
+                    <div class="checkin-item-actions">
+                        <a class="checkin-open-btn" href="${game.checkInUrl}" target="_blank" rel="noopener noreferrer">
+                            Open <i class="fas fa-external-link-alt" style="font-size: 0.7em;"></i>
+                        </a>
+                        <button type="button" class="checkin-hide-btn" title="Hide from Check-In" aria-label="Hide ${escapeHtml(game.name)} from Check-In">
+                            <i class="fas fa-eye-slash"></i>
+                        </button>
+                    </div>
+                `;
+
+                item.querySelector('.checkin-toggle').addEventListener('click', () => {
+                    setGameCheckedIn(game.id, !isChecked);
                 });
-            }
+
+                item.querySelector('.checkin-open-btn').addEventListener('click', () => {
+                    setGameCheckedIn(game.id, true);
+                    showToast(`${game.name} marked checked in!`);
+                });
+
+                item.querySelector('.checkin-hide-btn').addEventListener('click', () => {
+                    setCheckInHidden(game.id, true);
+                    showToast(`${game.name} hidden from Check-In.`);
+                });
+
+                list.appendChild(item);
+            });
         }
 
-        function fetchGameCodes() {
-            const activeEndpoints = [];
-            userGamePrefs.forEach(pref => {
-                if (pref.visible) {
-                    const gameConf = DEFAULT_GAMES.find(g => g.id === pref.id);
-                    if(gameConf) activeEndpoints.push(gameConf);
-                }
-            });
+        if (hiddenBox && hiddenChips && hiddenLabel) {
+            if (hiddenCheckIns.length > 0) {
+                hiddenBox.style.display = 'block';
+                hiddenLabel.textContent = `Hidden (${hiddenCheckIns.length})`;
+                hiddenChips.innerHTML = '';
+                hiddenCheckIns.forEach(game => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'hidden-chip';
+                    chip.innerHTML = `${game.icon} ${escapeHtml(game.name)} <i class="fas fa-eye"></i>`;
+                    chip.title = `Show ${game.name} in Check-In`;
+                    chip.addEventListener('click', () => {
+                        setCheckInHidden(game.id, false);
+                        showToast(`${game.name} restored to Check-In.`);
+                    });
+                    hiddenChips.appendChild(chip);
+                });
+            } else {
+                hiddenBox.style.display = 'none';
+            }
+        }
+    }
 
-            if(activeEndpoints.length === 0) {
-                document.getElementById('loading').style.display = 'none';
-                document.getElementById('error').style.display = 'block';
-                document.getElementById('error').textContent = 'All games are hidden. Check Game Preferences.';
+    function setupCheckInModal() {
+        const modal = document.getElementById('checkInModal');
+        const open = () => {
+            document.getElementById('dropdownMenu').classList.remove('show');
+            renderCheckInList();
+            updateCheckInUI();
+            modal.classList.add('active');
+        };
+        const close = () => modal.classList.remove('active');
+
+        document.getElementById('openCheckInBtn').addEventListener('click', open);
+        document.getElementById('heroCheckInBtn').addEventListener('click', open);
+        document.getElementById('menuCheckInBtn').addEventListener('click', open);
+        document.getElementById('closeCheckInBtn').addEventListener('click', close);
+        document.getElementById('doneCheckInBtn').addEventListener('click', close);
+
+        document.getElementById('resetCheckInTodayBtn').addEventListener('click', () => {
+            saveDailyCheckInState({ date: getUtc8DateKey(), checked: {} });
+            renderCheckInList();
+            updateCheckInUI();
+            showToast('Daily check-in tracker reset.');
+        });
+
+        document.getElementById('restoreCheckInsBtn').addEventListener('click', () => {
+            saveHiddenCheckIns([]);
+            renderCheckInList();
+            updateCheckInUI();
+            showToast('All check-in entries restored.');
+        });
+    }
+
+    function setupSyncModal() {
+        const openBtn = document.getElementById('openSyncBtn');
+        const cancelBtn = document.getElementById('cancelSyncBtn');
+        const cancelXBtn = document.getElementById('cancelSyncXBtn');
+        const saveBtn = document.getElementById('saveSyncBtn');
+        const copyBtn = document.getElementById('copySyncBtn');
+        const modal = document.getElementById('syncModal');
+        const textArea = document.getElementById('syncDataInput');
+
+        openBtn.addEventListener('click', () => {
+            document.getElementById('dropdownMenu').classList.remove('show');
+            const currentData = {
+                userGamePrefs: safeParseJSON(localStorage.getItem('userGamePrefs'), []),
+                clickedCodes: safeParseJSON(localStorage.getItem('clickedCodes'), []),
+                dailyCheckIn: getDailyCheckInState(),
+                hiddenCheckIns: getHiddenCheckIns(),
+                hideRedeemed: localStorage.getItem('hideRedeemed'),
+                hideCheckInBox: localStorage.getItem('hideCheckInBox'),
+                liquidGlassEnabled: localStorage.getItem('liquidGlassEnabled'),
+                themePreference: localStorage.getItem('themePreference')
+            };
+            textArea.value = JSON.stringify(currentData, null, 2);
+            modal.classList.add('active');
+        });
+
+        cancelBtn.addEventListener('click', () => modal.classList.remove('active'));
+        cancelXBtn.addEventListener('click', () => modal.classList.remove('active'));
+
+        copyBtn.addEventListener('click', () => {
+            textArea.select();
+            navigator.clipboard.writeText(textArea.value).then(() => {
+                showToast('JSON data copied to clipboard!');
+                const originalHtml = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+                setTimeout(() => copyBtn.innerHTML = originalHtml, 2000);
+            }).catch(err => console.error('Failed to copy: ', err));
+        });
+
+        saveBtn.addEventListener('click', () => {
+            try {
+                const importedData = JSON.parse(textArea.value);
+                if (Array.isArray(importedData.userGamePrefs)) localStorage.setItem('userGamePrefs', JSON.stringify(importedData.userGamePrefs));
+                if (Array.isArray(importedData.clickedCodes)) localStorage.setItem('clickedCodes', JSON.stringify(importedData.clickedCodes));
+                if (importedData.dailyCheckIn && typeof importedData.dailyCheckIn === 'object' && typeof importedData.dailyCheckIn.date === 'string' && importedData.dailyCheckIn.checked && typeof importedData.dailyCheckIn.checked === 'object') {
+                    localStorage.setItem(CHECKIN_STORAGE_KEY, JSON.stringify(importedData.dailyCheckIn));
+                }
+                if (Array.isArray(importedData.hiddenCheckIns)) {
+                    saveHiddenCheckIns(importedData.hiddenCheckIns.filter(id => typeof id === 'string'));
+                }
+                if (importedData.hideRedeemed !== undefined && importedData.hideRedeemed !== null) localStorage.setItem('hideRedeemed', importedData.hideRedeemed);
+                if (importedData.hideCheckInBox !== undefined && importedData.hideCheckInBox !== null) localStorage.setItem('hideCheckInBox', importedData.hideCheckInBox);
+                if (importedData.liquidGlassEnabled !== undefined && importedData.liquidGlassEnabled !== null) localStorage.setItem('liquidGlassEnabled', importedData.liquidGlassEnabled);
+                if (importedData.themePreference) localStorage.setItem('themePreference', importedData.themePreference);
+
+                showToast('Data imported successfully! Reloading...');
+                modal.classList.remove('active');
+                setTimeout(() => location.reload(), 1200);
+            } catch (e) {
+                showToast('Invalid JSON format! Please check your input.');
+                textArea.style.borderColor = 'var(--error-color)';
+                setTimeout(() => textArea.style.borderColor = 'var(--border-color)', 2000);
+            }
+        });
+    }
+
+    function setupPrefsModal() {
+        const openBtn = document.getElementById('openPrefsBtn');
+        const cancelBtn = document.getElementById('cancelPrefsBtn');
+        const cancelXBtn = document.getElementById('cancelPrefsXBtn');
+        const saveBtn = document.getElementById('savePrefsBtn');
+        const modal = document.getElementById('prefsModal');
+        const hideRedeemedToggle = document.getElementById('hideRedeemedToggle');
+        const hideCheckInBoxToggle = document.getElementById('hideCheckInBoxToggle');
+        const liquidGlassToggle = document.getElementById('liquidGlassToggle');
+        let tempPrefs = [...userGamePrefs];
+
+        openBtn.addEventListener('click', () => {
+            document.getElementById('dropdownMenu').classList.remove('show');
+            tempPrefs = JSON.parse(JSON.stringify(userGamePrefs));
+            renderPrefsList(tempPrefs);
+            hideRedeemedToggle.checked = localStorage.getItem('hideRedeemed') === 'true';
+            hideCheckInBoxToggle.checked = localStorage.getItem('hideCheckInBox') === 'true';
+            liquidGlassToggle.checked = localStorage.getItem('liquidGlassEnabled') !== 'false';
+            modal.classList.add('active');
+        });
+
+        cancelBtn.addEventListener('click', () => modal.classList.remove('active'));
+        cancelXBtn.addEventListener('click', () => modal.classList.remove('active'));
+
+        saveBtn.addEventListener('click', () => {
+            const hasVisible = tempPrefs.some(p => p.visible);
+            if (!hasVisible) {
+                showToast('At least one game must be visible!');
                 return;
             }
 
-            Promise.all(activeEndpoints.map(game => 
-                fetch(`https://api.ennead.cc/mihoyo/${game.slug}/codes`)
-                    .then(res => {
-                        if (!res.ok) throw new Error(`Failed to fetch ${game.name}`);
-                        return res.json();
-                    })
-                    .then(data => ({ ...game, codes: data.active || [] }))
-                    .catch(err => {
-                        console.error(err);
-                        return { ...game, codes: [] }; 
-                    })
-            ))
-            .then(results => {
-                document.getElementById('loading').style.display = 'none';
-                document.getElementById('last-updated').textContent = `Last fetched: ${new Date().toLocaleString()}`;
-                
-                const tabsContainer = document.getElementById('tabsContainer');
-                const contentDiv = document.getElementById('content');
-                
-                tabsContainer.innerHTML = '';
-                contentDiv.innerHTML = '';
-                tabsContainer.style.display = 'flex';
-                
-                const currencyIcons = { 
-                    'primogem': 'assets/primogem.png', 'stellar jade': 'assets/stellarjade.png', 
-                    'polychrome': 'assets/polychrome.png', 'crystal': 'assets/crystal.png', 's-chip': 'assets/schip.png'
-                };
-                
-                const clickedCodes = JSON.parse(localStorage.getItem('clickedCodes') || '[]');
-                let hasCodes = false;
-                let firstValidId = null;
+            localStorage.setItem('userGamePrefs', JSON.stringify(tempPrefs));
 
-                results.forEach(gameData => {
-                    if (gameData.codes.length > 0) {
-                        hasCodes = true;
-                        if (!firstValidId) firstValidId = gameData.id;
+            const isHidden = hideRedeemedToggle.checked;
+            localStorage.setItem('hideRedeemed', isHidden);
+            document.body.classList.toggle('hide-redeemed', isHidden);
 
-                        const tabBtn = document.createElement('button');
-                        tabBtn.className = 'tab-btn';
-                        tabBtn.setAttribute('data-target', gameData.id);
-                        tabBtn.innerHTML = `${gameData.icon} ${gameData.name}`;
-                        
-                        tabBtn.addEventListener('click', () => {
-                            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-                            document.querySelectorAll('.game-section').forEach(sec => sec.classList.remove('active'));
-                            
-                            tabBtn.classList.add('active');
-                            document.getElementById(gameData.id).classList.add('active');
-                            localStorage.setItem('activeTab', gameData.id);
-                            
-                            updatePalette(gameData.id);
-                        });
+            const isCheckInBoxHidden = hideCheckInBoxToggle.checked;
+            localStorage.setItem('hideCheckInBox', isCheckInBoxHidden);
+            document.body.classList.toggle('hide-checkin-box', isCheckInBoxHidden);
 
-                        tabsContainer.appendChild(tabBtn);
+            const isGlassEnabled = liquidGlassToggle.checked;
+            localStorage.setItem('liquidGlassEnabled', isGlassEnabled);
+            document.body.classList.toggle('no-glass', !isGlassEnabled);
 
-                        createGameSection(contentDiv, gameData.name, gameData.id, gameData.codes, gameData.url, currencyIcons, clickedCodes);
-                    }
+            const currentTab = localStorage.getItem('activeTab');
+            const isCurrentVisible = tempPrefs.find(p => p.id === currentTab)?.visible;
+            if (!isCurrentVisible) localStorage.removeItem('activeTab');
+
+            location.reload();
+        });
+
+        function renderPrefsList(prefs) {
+            const list = document.getElementById('prefsList');
+            list.innerHTML = '';
+
+            prefs.forEach((pref, index) => {
+                const gameInfo = DEFAULT_GAMES.find(g => g.id === pref.id);
+                if (!gameInfo) return;
+                const item = document.createElement('div');
+                item.className = 'pref-item';
+                item.innerHTML = `
+                    <div class="pref-item-left">
+                        <input type="checkbox" id="chk_${pref.id}" ${pref.visible ? 'checked' : ''} style="cursor: pointer; accent-color: var(--accent-color); transform: scale(1.1);">
+                        <label for="chk_${pref.id}" style="cursor: pointer; font-weight: 600;">${gameInfo.icon} ${gameInfo.name}</label>
+                    </div>
+                    <div class="pref-item-actions">
+                        <button class="pref-btn" type="button" data-action="up" data-idx="${index}" ${index === 0 ? 'disabled' : ''} aria-label="Move up"><i class="fas fa-chevron-up"></i></button>
+                        <button class="pref-btn" type="button" data-action="down" data-idx="${index}" ${index === prefs.length - 1 ? 'disabled' : ''} aria-label="Move down"><i class="fas fa-chevron-down"></i></button>
+                    </div>
+                `;
+
+                item.querySelector('input').addEventListener('change', (e) => {
+                    prefs[index].visible = e.target.checked;
                 });
 
-                if (!hasCodes) {
-                    document.getElementById('error').style.display = 'block';
-                    document.getElementById('error').textContent = 'No active codes found or failed to load data.';
-                    tabsContainer.style.display = 'none';
-                    return;
-                }
+                item.querySelectorAll('.pref-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const action = e.currentTarget.getAttribute('data-action');
+                        const idx = parseInt(e.currentTarget.getAttribute('data-idx'), 10);
 
-                const savedTab = localStorage.getItem('activeTab');
-                const tabToActivate = (savedTab && document.querySelector(`.tab-btn[data-target="${savedTab}"]`)) 
-                    ? savedTab 
-                    : firstValidId;
-                
-                document.querySelector(`.tab-btn[data-target="${tabToActivate}"]`).click();
+                        if (action === 'up' && idx > 0) {
+                            [prefs[idx - 1], prefs[idx]] = [prefs[idx], prefs[idx - 1]];
+                        } else if (action === 'down' && idx < prefs.length - 1) {
+                            [prefs[idx], prefs[idx + 1]] = [prefs[idx + 1], prefs[idx]];
+                        }
+                        renderPrefsList(prefs);
+                    });
+                });
+                list.appendChild(item);
             });
         }
+    }
 
-        function createGameSection(parent, gameName, gameId, codes, baseUrl, currencyIcons, clickedCodes) {
-            const section = document.createElement('div');
-            section.className = 'game-section';
-            section.id = gameId;
+    function fetchGameCodes() {
+        const activeEndpoints = getVisibleGames();
 
-            const header = document.createElement('div');
-            header.className = 'game-header';
-            header.innerHTML = `<h2>${gameName}</h2>`;
-            section.appendChild(header);
+        if (activeEndpoints.length === 0) {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('error').style.display = 'block';
+            document.getElementById('error').textContent = 'All games are hidden. Check Game Preferences.';
+            return;
+        }
 
-            codes.forEach(codeData => {
-                const isRedeemed = clickedCodes.includes(codeData.code);
-                
-                const codeItem = document.createElement('div');
-                codeItem.className = `code-item ${isRedeemed ? 'is-redeemed' : ''}`;
-                
-                const headerContainer = document.createElement('div');
-                headerContainer.className = 'code-header-container';
+        Promise.all(activeEndpoints.map(game =>
+            fetch(`https://api.ennead.cc/mihoyo/${game.slug}/codes`)
+                .then(res => {
+                    if (!res.ok) throw new Error(`Failed to fetch ${game.name}`);
+                    return res.json();
+                })
+                .then(data => ({ ...game, codes: Array.isArray(data.active) ? data.active : [] }))
+                .catch(err => {
+                    console.error(err);
+                    return { ...game, codes: [] };
+                })
+        ))
+        .then(results => {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('last-updated').textContent = `Last fetched: ${new Date().toLocaleString()}`;
 
-                const codeLink = document.createElement('a');
-                codeLink.className = `code ${isRedeemed ? 'clicked' : ''}`;
-                
-                if (baseUrl === '') {
-                    codeLink.href = '#';
-                    codeLink.title = 'Copy code (Redeem in-game)';
-                    codeLink.innerHTML = `${codeData.code} <i class="fas fa-copy" style="font-size:0.7em; margin-left:5px;"></i>`;
-                    codeLink.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        if (!clickedCodes.includes(codeData.code)) {
-                            clickedCodes.push(codeData.code);
-                            localStorage.setItem('clickedCodes', JSON.stringify(clickedCodes));
-                            codeLink.classList.add('clicked');
-                            codeItem.classList.add('is-redeemed');
-                        }
-                        navigator.clipboard.writeText(codeData.code).then(() => {
-                            showToast('Code copied! Redeem in-game.');
-                        });
+            const tabsContainer = document.getElementById('tabsContainer');
+            const contentDiv = document.getElementById('content');
+            tabsContainer.innerHTML = '';
+            contentDiv.innerHTML = '';
+            tabsContainer.style.display = 'flex';
+
+            const currencyIcons = {
+                'primogem': 'assets/primogem.png',
+                'stellar jade': 'assets/stellarjade.png',
+                'polychrome': 'assets/polychrome.png',
+                'crystal': 'assets/crystal.png',
+                's-chip': 'assets/schip.png',
+                'lucasprout': 'assets/lucasprout.png'
+            };
+
+            const clickedCodes = safeParseJSON(localStorage.getItem('clickedCodes'), []);
+            let hasCodes = false;
+            let firstValidId = null;
+
+            results.forEach(gameData => {
+                const validCodes = gameData.codes.filter(c => c && c.code);
+                if (validCodes.length > 0) {
+                    hasCodes = true;
+                    if (!firstValidId) firstValidId = gameData.id;
+
+                    const tabBtn = document.createElement('button');
+                    tabBtn.type = 'button';
+                    tabBtn.className = 'tab-btn';
+                    tabBtn.setAttribute('data-target', gameData.id);
+                    tabBtn.innerHTML = `${gameData.icon} ${escapeHtml(gameData.name)} <span class="tab-count">${validCodes.length}</span>`;
+
+                    tabBtn.addEventListener('click', () => {
+                        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                        document.querySelectorAll('.game-section').forEach(sec => sec.classList.remove('active'));
+
+                        tabBtn.classList.add('active');
+                        document.getElementById(gameData.id).classList.add('active');
+                        localStorage.setItem('activeTab', gameData.id);
+                        updatePalette(gameData.id);
                     });
-                } else {
-                    codeLink.href = baseUrl + codeData.code;
-                    codeLink.target = '_blank';
-                    codeLink.title = 'Click to redeem on Website';
-                    codeLink.innerHTML = `${codeData.code} <i class="fas fa-external-link-alt" style="font-size:0.7em; margin-left:5px;"></i>`;
-                    codeLink.addEventListener('click', function() {
-                        if (!clickedCodes.includes(codeData.code)) {
-                            clickedCodes.push(codeData.code);
-                            localStorage.setItem('clickedCodes', JSON.stringify(clickedCodes));
-                            codeLink.classList.add('clicked');
-                            codeItem.classList.add('is-redeemed');
-                        }
-                    });
+                    tabsContainer.appendChild(tabBtn);
+
+                    createGameSection(contentDiv, gameData, validCodes, currencyIcons, clickedCodes);
                 }
-                
-                headerContainer.appendChild(codeLink);
-                
-                const copyBtn = document.createElement('button');
-                copyBtn.className = 'copy-btn';
-                copyBtn.innerHTML = '<i class="far fa-copy"></i>';
-                copyBtn.title = 'Copy code only';
-                copyBtn.addEventListener('click', function(e) {
+            });
+
+            if (!hasCodes) {
+                document.getElementById('error').style.display = 'block';
+                document.getElementById('error').textContent = 'No active codes found or failed to load data.';
+                tabsContainer.style.display = 'none';
+                return;
+            }
+
+            const savedTab = localStorage.getItem('activeTab');
+            const tabButtons = Array.from(tabsContainer.querySelectorAll('.tab-btn'));
+            const tabBtnToActivate = (savedTab && tabButtons.find(btn => btn.getAttribute('data-target') === savedTab)) || tabButtons.find(btn => btn.getAttribute('data-target') === firstValidId);
+            if (tabBtnToActivate) tabBtnToActivate.click();
+            updateCheckInUI();
+        });
+    }
+
+    function createGameSection(parent, gameData, codes, currencyIcons, clickedCodes) {
+        const { name: gameName, id: gameId, icon: gameIcon, url: baseUrl, checkInUrl } = gameData;
+        const section = document.createElement('div');
+        section.className = 'game-section';
+        section.id = gameId;
+
+        const header = document.createElement('div');
+        header.className = 'game-header';
+
+        const headerLeft = document.createElement('div');
+        headerLeft.className = 'game-header-left';
+        headerLeft.innerHTML = `<h2>${gameIcon} ${escapeHtml(gameName)}</h2>`;
+        header.appendChild(headerLeft);
+
+        if (checkInUrl) {
+            const checkInLink = document.createElement('a');
+            checkInLink.className = 'game-checkin-link';
+            checkInLink.href = checkInUrl;
+            checkInLink.target = '_blank';
+            checkInLink.rel = 'noopener noreferrer';
+            checkInLink.setAttribute('data-game-id', gameId);
+            checkInLink.innerHTML = '<i class="fas fa-calendar-check"></i> Daily Check-In';
+            checkInLink.addEventListener('click', () => {
+                setGameCheckedIn(gameId, true);
+                showToast(`${gameName} marked checked in!`);
+            });
+            header.appendChild(checkInLink);
+        }
+
+        section.appendChild(header);
+
+        const codesList = document.createElement('div');
+        codesList.className = 'codes-list';
+
+        codes.forEach(codeData => {
+            if (!codeData || !codeData.code) return;
+            const isRedeemed = clickedCodes.includes(codeData.code);
+            const codeItem = document.createElement('div');
+            codeItem.className = `code-item ${isRedeemed ? 'is-redeemed' : ''}`;
+
+            const topRow = document.createElement('div');
+            topRow.className = 'code-top-row';
+
+            const titleWrap = document.createElement('div');
+            titleWrap.className = 'code-title-wrap';
+
+            const codeLink = document.createElement('a');
+            codeLink.className = `code ${isRedeemed ? 'clicked' : ''}`;
+
+            const statusPill = document.createElement('span');
+            statusPill.className = `status-pill ${isRedeemed ? 'redeemed' : ''}`;
+            statusPill.innerHTML = isRedeemed
+                ? '<i class="fas fa-check"></i> Redeemed'
+                : '<span class="status-dot"></span> Active';
+
+            const markRedeemed = () => {
+                if (!clickedCodes.includes(codeData.code)) {
+                    clickedCodes.push(codeData.code);
+                    localStorage.setItem('clickedCodes', JSON.stringify(clickedCodes));
+                    codeLink.classList.add('clicked');
+                    codeItem.classList.add('is-redeemed');
+                    statusPill.className = 'status-pill redeemed';
+                    statusPill.innerHTML = '<i class="fas fa-check"></i> Redeemed';
+                }
+            };
+
+            if (baseUrl === '') {
+                codeLink.href = '#';
+                codeLink.title = 'Copy code (Redeem in-game)';
+                codeLink.textContent = codeData.code;
+                codeLink.addEventListener('click', function(e) {
                     e.preventDefault();
+                    markRedeemed();
                     navigator.clipboard.writeText(codeData.code).then(() => {
-                        showToast('Code copied to clipboard!');
-                        copyBtn.innerHTML = '<i class="fas fa-check" style="color: var(--accent-color);"></i>';
-                        setTimeout(() => copyBtn.innerHTML = '<i class="far fa-copy"></i>', 2000);
+                        showToast('Code copied! Redeem in-game.');
                     }).catch(err => console.error('Failed to copy: ', err));
                 });
-                
-                headerContainer.appendChild(copyBtn);
+            } else {
+                codeLink.href = baseUrl + encodeURIComponent(codeData.code);
+                codeLink.target = '_blank';
+                codeLink.rel = 'noopener noreferrer';
+                codeLink.title = 'Click to redeem on official website';
+                codeLink.textContent = codeData.code;
+                codeLink.addEventListener('click', markRedeemed);
+            }
 
-                const description = document.createElement('div');
-                description.className = 'description';
-                
-                let descText = "Free Rewards";
-                if (Array.isArray(codeData.rewards)) {
-                    descText = codeData.rewards.join(' • ');
-                } else if (codeData.rewards) {
-                    descText = codeData.rewards;
-                }
+            titleWrap.appendChild(codeLink);
+            titleWrap.appendChild(statusPill);
+            topRow.appendChild(titleWrap);
 
-                const lowerDesc = descText.toLowerCase();
-                let currencyIcon = '';
-                
-                if (lowerDesc.includes('primogem')) currencyIcon = `<img src="${currencyIcons['primogem']}" class="currency-icon" alt="Primogem">`;
-                else if (lowerDesc.includes('stellar jade')) currencyIcon = `<img src="${currencyIcons['stellar jade']}" class="currency-icon" alt="Stellar Jade">`;
-                else if (lowerDesc.includes('polychrome')) currencyIcon = `<img src="${currencyIcons['polychrome']}" class="currency-icon" alt="Polychrome">`;
-                else if (lowerDesc.includes('crystal')) currencyIcon = `<img src="${currencyIcons['crystal']}" class="currency-icon" alt="Crystal">`;
-                else if (lowerDesc.includes('s-chip')) currencyIcon = `<img src="${currencyIcons['s-chip']}" class="currency-icon" alt="S-Chip">`;
-                
-                description.innerHTML = currencyIcon + descText;
+            const actions = document.createElement('div');
+            actions.className = 'code-actions';
 
-                const separator = document.createElement('hr');
-                separator.className = 'code-separator';
-
-                const addedAt = document.createElement('div');
-                addedAt.className = 'added-at';
-                addedAt.innerHTML = `<span class="status-indicator"></span> Active Code`;
-                
-                codeItem.appendChild(headerContainer);
-                codeItem.appendChild(description);
-                codeItem.appendChild(separator);
-                codeItem.appendChild(addedAt);
-                
-                section.appendChild(codeItem);
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'action-btn';
+            copyBtn.innerHTML = '<i class="far fa-copy"></i> Copy';
+            copyBtn.title = 'Copy code only';
+            copyBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                navigator.clipboard.writeText(codeData.code).then(() => {
+                    showToast('Code copied to clipboard!');
+                    copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+                    setTimeout(() => copyBtn.innerHTML = '<i class="far fa-copy"></i> Copy', 2000);
+                }).catch(err => console.error('Failed to copy: ', err));
             });
+            actions.appendChild(copyBtn);
 
-            parent.appendChild(section);
-        }
+            if (baseUrl !== '') {
+                const redeemBtn = document.createElement('a');
+                redeemBtn.className = 'action-btn primary';
+                redeemBtn.href = baseUrl + encodeURIComponent(codeData.code);
+                redeemBtn.target = '_blank';
+                redeemBtn.rel = 'noopener noreferrer';
+                redeemBtn.innerHTML = 'Redeem <i class="fas fa-external-link-alt" style="font-size:0.72em;"></i>';
+                redeemBtn.addEventListener('click', markRedeemed);
+                actions.appendChild(redeemBtn);
+            }
+
+            topRow.appendChild(actions);
+
+            const description = document.createElement('div');
+            description.className = 'description';
+            let descText = 'Free Rewards';
+            if (Array.isArray(codeData.rewards)) {
+                descText = codeData.rewards.join(' • ');
+            } else if (codeData.rewards) {
+                descText = codeData.rewards;
+            }
+
+            const lowerDesc = descText.toLowerCase();
+            let currencyIcon = '';
+            if (lowerDesc.includes('primogem')) currencyIcon = `<img src="${currencyIcons['primogem']}" class="currency-icon" alt="Primogem">`;
+            else if (lowerDesc.includes('stellar jade')) currencyIcon = `<img src="${currencyIcons['stellar jade']}" class="currency-icon" alt="Stellar Jade">`;
+            else if (lowerDesc.includes('polychrome')) currencyIcon = `<img src="${currencyIcons['polychrome']}" class="currency-icon" alt="Polychrome">`;
+            else if (lowerDesc.includes('crystal')) currencyIcon = `<img src="${currencyIcons['crystal']}" class="currency-icon" alt="Crystal">`;
+            else if (lowerDesc.includes('s-chip')) currencyIcon = `<img src="${currencyIcons['s-chip']}" class="currency-icon" alt="S-Chip">`;
+            else if (lowerDesc.includes('lucasprout') || lowerDesc.includes('luca sprout')) currencyIcon = `<img src="${currencyIcons['lucasprout']}" class="currency-icon" alt="Lucasprout">`;
+            description.innerHTML = currencyIcon + escapeHtml(descText);
+
+            codeItem.appendChild(topRow);
+            codeItem.appendChild(description);
+            codesList.appendChild(codeItem);
+        });
+
+        section.appendChild(codesList);
+        parent.appendChild(section);
+    }
     </script>
     <script>
     if ('serviceWorker' in navigator) {
@@ -937,7 +2642,6 @@
                 });
         });
     }
-</script>
-
+    </script>
 </body>
 </html>
