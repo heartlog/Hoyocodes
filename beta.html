@@ -90,7 +90,6 @@
             background-image:
                 radial-gradient(circle at 12% 0%, var(--accent-soft), transparent 42%),
                 linear-gradient(160deg, var(--bg-primary), var(--bg-secondary));
-            background-attachment: fixed;
             min-height: 100vh;
             transition: background-color 0.35s ease, color 0.35s ease;
             display: flex;
@@ -1355,73 +1354,25 @@
             background-image: none;
         }
 
-        body[data-theme="amoled"]:not(.no-glass)::before {
-            width: 420px;
-            height: 420px;
-            filter: blur(110px);
-            opacity: 0.75;
-        }
-
-        body[data-theme="amoled"]:not(.no-glass)::after {
-            width: 380px;
-            height: 380px;
-            filter: blur(110px);
-            opacity: 0.7;
-        }
-
-        body {
-            position: relative;
-            z-index: 0;
-            overflow-x: hidden;
-        }
-
-        @keyframes glassDriftA {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(36px, 24px) scale(1.06); }
-        }
-
-        @keyframes glassDriftB {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(-30px, -22px) scale(1.08); }
-        }
-
-        body:not(.no-glass)::before,
-        body:not(.no-glass)::after {
+        body:not(.no-glass)::before {
             content: "";
             position: fixed;
-            border-radius: 50%;
-            filter: blur(88px);
+            inset: 0;
             pointer-events: none;
             z-index: -1;
-            transition: background 0.5s ease;
-            will-change: transform;
-        }
-
-        body:not(.no-glass)::before {
-            width: 520px;
-            height: 520px;
-            top: -150px;
-            left: -120px;
-            background: radial-gradient(circle, var(--accent-soft), var(--glass-orb-1) 42%, transparent 72%);
-            animation: glassDriftA 18s ease-in-out infinite;
-        }
-
-        body:not(.no-glass)::after {
-            width: 480px;
-            height: 480px;
-            bottom: -140px;
-            right: -110px;
             background:
-                radial-gradient(circle at 30% 30%, var(--glass-orb-3), transparent 55%),
-                radial-gradient(circle at 70% 70%, var(--glass-orb-2), transparent 68%);
-            animation: glassDriftB 22s ease-in-out infinite;
+                radial-gradient(520px circle at 10% 6%, var(--accent-soft), transparent 62%),
+                radial-gradient(460px circle at 16% 10%, var(--glass-orb-1), transparent 65%),
+                radial-gradient(480px circle at 88% 88%, var(--glass-orb-2), transparent 66%),
+                radial-gradient(360px circle at 78% 72%, var(--glass-orb-3), transparent 62%);
+            transition: background 0.4s ease;
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            body:not(.no-glass)::before,
-            body:not(.no-glass)::after {
-                animation: none;
-            }
+        body[data-theme="amoled"]:not(.no-glass)::before {
+            background:
+                radial-gradient(420px circle at 12% 8%, var(--glass-orb-1), transparent 60%),
+                radial-gradient(380px circle at 88% 88%, var(--glass-orb-2), transparent 62%);
+            opacity: 0.75;
         }
 
         body:not(.no-glass) .header-container,
@@ -1432,11 +1383,9 @@
         body:not(.no-glass) .loading {
             background: var(--glass-bg);
             border: 1px solid var(--glass-border);
-            backdrop-filter: blur(26px) saturate(200%);
-            -webkit-backdrop-filter: blur(26px) saturate(200%);
             box-shadow:
                 var(--glass-shadow),
-                inset 0 1.5px 0 var(--glass-highlight),
+                inset 0 1px 0 var(--glass-highlight),
                 inset 0 -1px 0 var(--glass-edge);
             position: relative;
         }
@@ -1468,6 +1417,8 @@
             padding: 8px 12px 8px 16px;
             position: sticky;
             top: 12px;
+            backdrop-filter: blur(14px) saturate(160%);
+            -webkit-backdrop-filter: blur(14px) saturate(160%);
         }
 
         body:not(.no-glass) .checkin-summary,
@@ -1477,22 +1428,22 @@
         body:not(.no-glass) .sync-textarea {
             background: var(--glass-surface);
             border: 1px solid var(--glass-border);
-            backdrop-filter: blur(18px) saturate(180%);
-            -webkit-backdrop-filter: blur(18px) saturate(180%);
             box-shadow:
                 inset 0 1px 0 var(--glass-highlight),
-                0 6px 16px rgba(0, 0, 0, 0.05);
+                0 4px 12px rgba(0, 0, 0, 0.05);
         }
 
         body:not(.no-glass) .code-item {
             border-left: 4px solid var(--accent-color);
+            content-visibility: auto;
+            contain-intrinsic-size: 0 96px;
         }
 
         body:not(.no-glass) .code-item:hover {
             background: var(--glass-bg-strong);
             box-shadow:
                 var(--glass-shadow),
-                inset 0 1.5px 0 var(--glass-highlight);
+                inset 0 1px 0 var(--glass-highlight);
         }
 
         body:not(.no-glass) .tab-btn,
@@ -1508,11 +1459,9 @@
         body:not(.no-glass) .modal-close {
             background: var(--glass-surface);
             border: 1px solid var(--glass-border);
-            backdrop-filter: blur(16px) saturate(180%);
-            -webkit-backdrop-filter: blur(16px) saturate(180%);
             box-shadow:
                 inset 0 1px 0 var(--glass-highlight),
-                0 4px 12px rgba(0, 0, 0, 0.06);
+                0 2px 8px rgba(0, 0, 0, 0.05);
         }
 
         body:not(.no-glass) .tab-btn:hover,
@@ -1562,11 +1511,11 @@
         body:not(.no-glass) .modal-content {
             background: var(--glass-bg-strong);
             border: 1px solid var(--glass-border);
-            backdrop-filter: blur(32px) saturate(200%);
-            -webkit-backdrop-filter: blur(32px) saturate(200%);
+            backdrop-filter: blur(18px) saturate(165%);
+            -webkit-backdrop-filter: blur(18px) saturate(165%);
             box-shadow:
-                0 26px 64px rgba(0, 0, 0, 0.3),
-                inset 0 1.5px 0 var(--glass-highlight);
+                0 22px 52px rgba(0, 0, 0, 0.32),
+                inset 0 1px 0 var(--glass-highlight);
         }
 
         body:not(.no-glass) .checkin-item.is-checked {
@@ -1575,8 +1524,8 @@
         }
 
         body:not(.no-glass) .toast {
-            backdrop-filter: blur(22px) saturate(190%);
-            -webkit-backdrop-filter: blur(22px) saturate(190%);
+            backdrop-filter: blur(14px) saturate(150%);
+            -webkit-backdrop-filter: blur(14px) saturate(150%);
             border: 1px solid rgba(255, 255, 255, 0.25);
         }
 

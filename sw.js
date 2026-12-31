@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hoyocodes-cache-v10';
+const CACHE_NAME = 'hoyocodes-cache-v11';
 const ASSETS_TO_CACHE = [
   '/Hoyocodes/',
   '/Hoyocodes/index.html',
