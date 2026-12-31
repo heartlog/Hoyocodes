@@ -1322,31 +1322,51 @@
         }
 
         [data-theme="dark"] {
-            --glass-bg: linear-gradient(135deg, rgba(36, 58, 102, 0.46), rgba(14, 24, 52, 0.3));
-            --glass-bg-strong: linear-gradient(135deg, rgba(36, 58, 102, 0.66), rgba(14, 24, 52, 0.52));
-            --glass-surface: linear-gradient(145deg, rgba(52, 80, 136, 0.38), rgba(18, 30, 62, 0.2));
-            --glass-border: rgba(255, 255, 255, 0.24);
-            --glass-highlight: rgba(255, 255, 255, 0.34);
-            --glass-edge: rgba(0, 0, 0, 0.32);
-            --glass-shadow: 0 16px 40px rgba(0, 8, 28, 0.52), 0 2px 10px rgba(0, 0, 0, 0.28);
-            --glass-orb-1: rgba(77, 159, 255, 0.3);
-            --glass-orb-2: rgba(139, 92, 246, 0.25);
-            --glass-orb-3: rgba(236, 72, 153, 0.16);
-            --glass-sheen: linear-gradient(120deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 40%, transparent 62%);
+            --glass-bg: linear-gradient(145deg, rgba(22, 36, 66, 0.42), rgba(10, 18, 38, 0.28));
+            --glass-bg-strong: linear-gradient(145deg, rgba(28, 46, 84, 0.62), rgba(12, 22, 46, 0.48));
+            --glass-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+            --glass-border: rgba(255, 255, 255, 0.14);
+            --glass-highlight: rgba(255, 255, 255, 0.22);
+            --glass-edge: rgba(0, 0, 0, 0.42);
+            --glass-shadow: 0 16px 40px rgba(0, 6, 22, 0.56), 0 2px 10px rgba(0, 0, 0, 0.32);
+            --glass-orb-1: rgba(77, 159, 255, 0.22);
+            --glass-orb-2: rgba(139, 92, 246, 0.18);
+            --glass-orb-3: rgba(56, 189, 248, 0.12);
+            --glass-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 34%, transparent 56%);
         }
 
         [data-theme="amoled"] {
-            --glass-bg: linear-gradient(135deg, rgba(32, 32, 40, 0.66), rgba(12, 12, 16, 0.5));
-            --glass-bg-strong: linear-gradient(135deg, rgba(38, 38, 46, 0.8), rgba(14, 14, 18, 0.68));
-            --glass-surface: linear-gradient(145deg, rgba(44, 44, 54, 0.52), rgba(16, 16, 22, 0.34));
-            --glass-border: rgba(255, 255, 255, 0.16);
-            --glass-highlight: rgba(255, 255, 255, 0.24);
-            --glass-edge: rgba(0, 0, 0, 0.65);
-            --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.76);
-            --glass-orb-1: rgba(102, 179, 255, 0.18);
-            --glass-orb-2: rgba(168, 85, 247, 0.14);
-            --glass-orb-3: rgba(236, 72, 153, 0.08);
-            --glass-sheen: linear-gradient(120deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 60%);
+            --glass-bg: linear-gradient(145deg, rgba(22, 22, 28, 0.52), rgba(6, 6, 9, 0.38));
+            --glass-bg-strong: linear-gradient(145deg, rgba(28, 28, 36, 0.74), rgba(10, 10, 14, 0.62));
+            --glass-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.02));
+            --glass-border: rgba(255, 255, 255, 0.13);
+            --glass-highlight: rgba(255, 255, 255, 0.2);
+            --glass-edge: rgba(0, 0, 0, 0.75);
+            --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.85), 0 0 0 0.5px rgba(255, 255, 255, 0.05);
+            --glass-orb-1: rgba(102, 179, 255, 0.13);
+            --glass-orb-2: rgba(168, 85, 247, 0.1);
+            --glass-orb-3: rgba(56, 189, 248, 0.06);
+            --glass-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 32%, transparent 52%);
+        }
+
+        [data-theme="amoled"] body,
+        body[data-theme="amoled"] {
+            background-color: #000000;
+            background-image: none;
+        }
+
+        body[data-theme="amoled"]:not(.no-glass)::before {
+            width: 420px;
+            height: 420px;
+            filter: blur(110px);
+            opacity: 0.75;
+        }
+
+        body[data-theme="amoled"]:not(.no-glass)::after {
+            width: 380px;
+            height: 380px;
+            filter: blur(110px);
+            opacity: 0.7;
         }
 
         body {
@@ -1497,21 +1517,45 @@
 
         body:not(.no-glass) .tab-btn:hover,
         body:not(.no-glass) .chip-link:hover,
-        body:not(.no-glass) .action-btn:hover,
+        body:not(.no-glass) .action-btn:hover {
+            background: var(--glass-bg-strong);
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
         body:not(.no-glass) .support-btn:hover,
         body:not(.no-glass) .footer-link:hover {
-            background: var(--glass-bg-strong);
+            background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color) 80%, #000000 20%));
+            border-color: rgba(255, 255, 255, 0.28);
+            color: #fff;
         }
 
         body:not(.no-glass) .tab-btn.active,
         body:not(.no-glass) .action-btn.primary,
         body:not(.no-glass) .btn-mini,
         body:not(.no-glass) .btn-save {
-            background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color) 74%, #ffffff 26%));
-            border-color: rgba(255, 255, 255, 0.42);
+            background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color) 76%, #000000 24%));
+            border-color: rgba(255, 255, 255, 0.32);
+            color: #fff;
             box-shadow:
                 0 8px 22px var(--accent-soft),
-                inset 0 1.5px 0 rgba(255, 255, 255, 0.52);
+                inset 0 1px 0 rgba(255, 255, 255, 0.38);
+        }
+
+        body[data-theme="dark"]:not(.no-glass) .tab-btn.active,
+        body[data-theme="dark"]:not(.no-glass) .action-btn.primary,
+        body[data-theme="dark"]:not(.no-glass) .btn-mini,
+        body[data-theme="dark"]:not(.no-glass) .btn-save,
+        body[data-theme="amoled"]:not(.no-glass) .tab-btn.active,
+        body[data-theme="amoled"]:not(.no-glass) .action-btn.primary,
+        body[data-theme="amoled"]:not(.no-glass) .btn-mini,
+        body[data-theme="amoled"]:not(.no-glass) .btn-save {
+            background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color) 28%, rgba(16, 22, 34, 0.85)), color-mix(in srgb, var(--accent-color) 16%, rgba(8, 12, 20, 0.9)));
+            border-color: color-mix(in srgb, var(--accent-color) 65%, rgba(255, 255, 255, 0.2));
+            color: #f8fafc;
+            box-shadow:
+                0 6px 20px var(--accent-soft),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
 
         body:not(.no-glass) .dropdown-menu,
@@ -1742,7 +1786,7 @@
             name: 'Zenless Zone Zero',
             icon: '<i class="fas fa-gamepad"></i>',
             url: 'https://zenless.hoyoverse.com/redemption?code=',
-            checkInUrl: 'https://act.hoyolab.com/bbs/event/signin/zzz/index.html?act_id=e202406011749171'
+            checkInUrl: 'https://act.hoyolab.com/bbs/event/signin/zzz/e202406031448091.html?act_id=e202406031448091'
         },
         {
             id: 'hi3',
