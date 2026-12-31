@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+    <link rel="shortcut icon" type="image/png" href="./icons/icon.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
     <title>Hoyocodes !</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -289,6 +292,7 @@
         [data-theme="dark"] .error, [data-theme="amoled"] .error { background-color: rgba(70, 20, 30, 0.8); color: #ff6b6b; }
         
         .last-updated { text-align: center; font-size: 0.9em; color: var(--text-secondary); margin-bottom: 20px; background-color: rgba(230, 240, 255, 0.7); padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .last-updated:empty { display: none; }
         [data-theme="dark"] .last-updated { background-color: rgba(30, 60, 100, 0.5); }
 
         /* Footer Styles */
@@ -409,10 +413,25 @@
             setupCopyUrl();
         });
 
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = String(str);
+            return div.innerHTML;
+        }
+
+        function safeParseJSON(value, fallback) {
+            try {
+                const parsed = JSON.parse(value);
+                return parsed !== null && parsed !== undefined ? parsed : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
         // Toast Notification System
         function showToast(message) {
             const toast = document.getElementById('toast');
-            toast.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            toast.innerHTML = `<i class="fas fa-check-circle"></i> ${escapeHtml(message)}`;
             toast.className = 'toast show';
             setTimeout(() => { toast.className = toast.className.replace('show', ''); }, 3000);
         }
@@ -497,7 +516,7 @@
         function fetchGameCodes() {
             fetch('https://db.hashblen.com/codes')
                 .then(response => {
-                    if (!response.ok) throw new Error('Network ok');
+                    if (!response.ok) throw new Error('Network response was not ok');
                     return response.json();
                 })
                 .then(data => {
@@ -512,7 +531,8 @@
         }
 
         function getClickedCodes() {
-            return JSON.parse(localStorage.getItem('clickedCodes') || '[]');
+            const parsed = safeParseJSON(localStorage.getItem('clickedCodes'), []);
+            return Array.isArray(parsed) ? parsed : [];
         }
 
         function saveClickedCodes(codes) {
@@ -560,8 +580,9 @@
 
                 const codeLink = document.createElement('a');
                 codeLink.className = `code ${clickedCodes.includes(codeData.code) ? 'clicked' : ''}`;
-                codeLink.href = baseUrl + codeData.code;
+                codeLink.href = baseUrl + encodeURIComponent(codeData.code);
                 codeLink.target = '_blank';
+                codeLink.rel = 'noopener noreferrer';
                 codeLink.textContent = codeData.code;
                 
                 // Setup Code Clicking logic
@@ -610,7 +631,7 @@
                 else if (lowerDesc.includes('stellar jade')) currencyIcon = `<img src="${currencyIcons['stellar jade']}" class="currency-icon" alt="Stellar Jade">`;
                 else if (lowerDesc.includes('polychrome')) currencyIcon = `<img src="${currencyIcons['polychrome']}" class="currency-icon" alt="Polychrome">`;
                 
-                description.innerHTML = currencyIcon + codeData.description;
+                description.innerHTML = currencyIcon + escapeHtml(codeData.description);
 
                 // Add Date
                 const addedAt = document.createElement('div');
@@ -631,4 +652,3 @@
     </script>
 </body>
 </html>
-w
